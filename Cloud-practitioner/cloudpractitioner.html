@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — AWS en mis palabras</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019; /* buen contraste */
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn{
+      appearance: none; border: none; cursor: pointer;
+      padding: 12px 16px; border-radius: 14px; font-weight: 700;
+      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #071019; box-shadow: 0 10px 22px rgba(40, 101, 199, 0.28);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border: var(--border);
+    }
+    .btn-ghost:hover{ box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+    .select{
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+}
+
+/* Etiqueta */
+.label-select{
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Select base estilizado */
+#servicios{
+  width: 100%;
+  padding: 12px 44px 12px 14px; /* espacio para flecha a la derecha */
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+  background:
+    /* flecha SVG */
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="%23e9eef6"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 12px center,
+    var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Placeholder deshabilitado */
+#servicios option[disabled]{ color: #7f8ea3; }
+
+/* Hover */
+#servicios:hover{
+  border-color: rgba(103,232,249,.35); /* --accent2 tenue */
+  transform: translateY(-1px);
+}
+
+/* Focus accesible */
+#servicios:focus-visible{
+  outline: 3px solid rgba(103,232,249,.55); /* --accent2 */
+  outline-offset: 2px;
+}
+
+/* Estado activo/click */
+#servicios:active{ transform: translateY(0); }
+
+/* Modo inválido opcional (añade .is-invalid al select) */
+#servicios.is-invalid{
+  border-color: rgba(250, 82, 82, .6);
+  box-shadow: 0 0 0 4px rgba(250, 82, 82, .15);
+}
+
+/* Modo válido opcional (añade .is-valid al select) */
+#servicios.is-valid{
+  border-color: rgba(72, 187, 120, .6);
+  box-shadow: 0 0 0 4px rgba(72, 187, 120, .15);
+}
+
+/* Dark/contrast detalles */
+@media (prefers-contrast: more){
+  #servicios{ border-color: rgba(255,255,255,.2); }
+  #servicios:focus-visible{ outline-width: 4px; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study club</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../index.html">inicio</a>
+</div>
+      </div>
+    </nav>
+  </header>
+    
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="sobre-mi-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="sobre-mi-titulo">AWS Cloud Practitioner</h2>
+      <p class="lead">
+        El AWS Certified Cloud Practitioner (CFL-C02) es la certificion base para quienes desean demostrar su conocimiento fundamental de la nube de AWS. seria como 
+        el primer paso para adentrarse en el mundo de la computacin en la nube y los servicios de AWS. Con distintos objetivos:
+      </p>
+        <ul class="lead">
+            <li>Comprender qué es la nube</li>
+            <li>Reconocer los servicios principales</li>
+            <li>Entender el modelo de seguridad y responsabilidad compartida</li>
+            <li>Analizar los costos y planes de soporte</li>
+            <li>Explicar los beneficios de AWS en un negocio</li>
+    </div>
+
+    <!-- tu src anterior estaba mal formado; uso la URL directa pública -->
+    <img
+      src="../img/7d07e293-f84c-4866-bb5f-031c99ae1c60.png"
+      alt="Ilustración de desarrollo en la nube con laptops y servidores"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+    <main>
+        <div class="grid">
+        <article class="card">
+            <h2>Explora más sobre AWS</h2>
+            <p>
+                Descubre más servicios y recursos de AWS a través del siguiente menú desplegable:
+            </p>
+            <div class="select">
+            <label for="servicios">Servicios</label>
+              <select id="servicios" onchange="if (this.value) window.location.href = this.value">
+                <option value="" disabled selected>Elige una opción….</option>
+                <!-- Enlaces internos (misma carpeta) -->
+                <option value=".\computacion\computacion.html">Computación</option>
+                <option value="seguridad.html">Seguridad</option>
+                <!-- Enlace externo (requiere https://) -->
+                <option value="https://aws.amazon.com/es/">Sitio oficial de AWS</option>
+                <!-- Anclas dentro de la misma página -->
+                <option value="#cloud-practitioner">Ir a Cloud Practitioner (sección)</option>
+              </select>
+            </div>
+        </article>
+        </div>
+  </main>
+    
+</body>
+</html>
