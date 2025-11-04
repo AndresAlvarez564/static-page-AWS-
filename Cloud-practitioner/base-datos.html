@@ -1,0 +1,702 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Bases de Datos</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h2 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    /* =========================
+       Bloques tipo CSV / tablas
+       ========================= */
+    .csv-block{ max-width: 1100px; margin: 28px auto; padding: 16px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .csv-block h2{ margin: 0 0 12px; color: var(--accent2); text-align: center; font-size: clamp(18px, 2vw, 22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{ width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--text); background: linear-gradient(180deg, #0e141b, #0b0f14); min-width: 800px; }
+    .csvlike thead th{
+      position: sticky; top: 0; background: #111823;
+      color: var(--accent); text-align: left; font-weight: 700; letter-spacing: .2px;
+      border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 12px; vertical-align: top;
+      white-space: nowrap;
+    }
+    .csvlike td{
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-right: 1px solid rgba(255,255,255,.06);
+      vertical-align: top;
+    }
+    .csvlike td:last-child,
+    .csvlike th:last-child{
+      border-right: none;
+    }
+    .csvlike tbody tr:hover{
+      background: rgba(59,166,247,.06);
+    }
+    .csvlike code{
+      background: rgba(255,255,255,.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent3);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      white-space: nowrap;
+    }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        Bases de Datos en AWS
+      </h2>
+      <p class="lead">
+        AWS tiene muchos motores de base de datos diferentes porque no todos los datos son iguales.
+        Algunos datos son altamente relacionales (tablas), otros son documentos flexibles,
+        otros son claves rápidas en memoria, otros son relaciones complejas tipo grafo.
+      </p>
+      <p class="lead">
+        La idea general: eliges el motor que mejor se ajusta al tipo de información y al caso de uso.
+        No intentas forzar todo a una sola base.
+      </p>
+      <p class="lead">
+        Esta sección cubre Aurora, RDS, DynamoDB, DocumentDB, ElastiCache, Neptune.
+      </p>
+    </div>
+
+    <img
+      src="./bd.png"
+      alt="Diagrama de distintos tipos de bases de datos en AWS"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- 1. Aurora -->
+      <article class="card">
+        <h2>1. Amazon Aurora</h2>
+        <p>
+          Aurora es un motor de base de datos relacional administrado por AWS,
+          compatible con MySQL y PostgreSQL.
+        </p>
+        <p>
+          Está diseñado para muy alto rendimiento, alta disponibilidad y escalado automático.
+          Es decir: obtiene la flexibilidad del open source (MySQL/Postgres) pero con rendimiento tipo base comercial.
+        </p>
+
+        <h3>¿Para qué se usa Aurora?</h3>
+        <ul>
+          <li>Aplicaciones transaccionales críticas (e-commerce, sistemas financieros internos).</li>
+          <li>Necesitas baja latencia en lectura/escritura.</li>
+          <li>Necesitas replicación automática multi-AZ y recuperación rápida.</li>
+          <li>Quieres compatibilidad con MySQL/PostgreSQL sin administrar todo tú.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="aurora-claves">
+          <h2 id="aurora-claves">Amazon Aurora: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Qué significa</th>
+                  <th>Por qué importa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Relacional</td>
+                  <td>Organiza datos en tablas, con filas y columnas.</td>
+                  <td>Perfecto para datos estructurados y consistentes.</td>
+                </tr>
+                <tr>
+                  <td>Compatible con MySQL/PostgreSQL</td>
+                  <td>Puedes migrar apps existentes fácilmente.</td>
+                  <td>No reescribes toda tu lógica SQL.</td>
+                </tr>
+                <tr>
+                  <td>Alta disponibilidad</td>
+                  <td>Replica datos en varias zonas de disponibilidad (multi-AZ).</td>
+                  <td>Resiste fallas de infraestructura.</td>
+                </tr>
+                <tr>
+                  <td>Escalabilidad automática</td>
+                  <td>Ajusta la capacidad según la carga.</td>
+                  <td>Aguanta picos de tráfico sin intervención manual.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>Aurora = MySQL/Postgres turbo, pero manejado y optimizado por AWS.</strong>
+        </p>
+      </article>
+
+      <!-- 2. DocumentDB -->
+      <article class="card">
+        <h2>2. Amazon DocumentDB</h2>
+        <p>
+          Amazon DocumentDB es una base de datos de documentos,
+          diseñada para trabajar con datos semiestructurados en formato tipo JSON/BSON.
+        </p>
+        <p>
+          Es “compatible con la API de MongoDB”, lo que significa que muchas aplicaciones que esperan hablar con MongoDB
+          pueden hablar con DocumentDB casi igual.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Datos que cambian de forma entre registros (no todos los documentos tienen las mismas columnas).</li>
+          <li>Catálogos de productos, perfiles de usuario, configuraciones dinámicas.</li>
+          <li>Necesitas colecciones y documentos en vez de tablas rígidas.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="documentdb-claves">
+          <h2 id="documentdb-claves">Amazon DocumentDB: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Modelo de documentos</td>
+                  <td>Guarda datos como documentos JSON/BSON agrupados en colecciones.</td>
+                  <td>Usuario {nombre, plan, settings:{tema:"oscuro"}}.</td>
+                </tr>
+                <tr>
+                  <td>Semiestructurado</td>
+                  <td>No necesitas un esquema fijo por adelantado.</td>
+                  <td>Cada producto puede tener atributos distintos.</td>
+                </tr>
+                <tr>
+                  <td>Compatibilidad con MongoDB API</td>
+                  <td>Usa drivers conocidos para consultas y operaciones CRUD.</td>
+                  <td>Portar apps basadas en MongoDB sin reescribir todo.</td>
+                </tr>
+                <tr>
+                  <td>Administrado</td>
+                  <td>AWS maneja backups, parches, escalado.</td>
+                  <td>No tienes que operar el clúster tú mismo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>DocumentDB = MongoDB administrado por AWS (colecciones y documentos JSON).</strong>
+        </p>
+      </article>
+
+      <!-- 3. DynamoDB -->
+      <article class="card">
+        <h2>3. Amazon DynamoDB</h2>
+        <p>
+          DynamoDB es una base de datos NoSQL totalmente administrada y serverless,
+          que guarda datos como pares clave-valor o como documentos tipo JSON.
+        </p>
+        <p>
+          Está diseñada para baja latencia (milisegundos) a cualquier escala.
+          Literalmente escala a millones de peticiones por segundo si hace falta.
+        </p>
+
+        <h3>¿Para qué se usa DynamoDB?</h3>
+        <ul>
+          <li>Aplicaciones con alta escala y necesidad de velocidad.</li>
+          <li>Tablas de sesiones de usuario, carrito de compras, tokens de autenticación.</li>
+          <li>Juegos online, IoT, catálogos rápidos, metadatos de servicios serverless.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="dynamo-claves">
+          <h2 id="dynamo-claves">Amazon DynamoDB: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Qué significa</th>
+                  <th>Por qué importa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NoSQL clave-valor / documento</td>
+                  <td>Acceso directo por clave primaria, muy rápido.</td>
+                  <td>Ideal para “dame el item X YA”.</td>
+                </tr>
+                <tr>
+                  <td>Serverless</td>
+                  <td>No manejas servidores ni instancias de DB.</td>
+                  <td>No hay administración de capacidad física.</td>
+                </tr>
+                <tr>
+                  <td>Escala masiva</td>
+                  <td>Aguanta tráfico altísimo globalmente.</td>
+                  <td>Arquitecturas de microservicios modernos.</td>
+                </tr>
+                <tr>
+                  <td>Alta disponibilidad</td>
+                  <td>Replica datos automáticamente en múltiples AZ.</td>
+                  <td>Diseñado para workloads críticos siempre en línea.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>DynamoDB = NoSQL ultra rápido y serverless para escala enorme.</strong>
+        </p>
+      </article>
+
+      <!-- 4. ElastiCache -->
+      <article class="card">
+        <h2>4. Amazon ElastiCache</h2>
+        <p>
+          ElastiCache es un servicio administrado de caché en memoria.
+          La idea es guardar datos calientes en RAM para responder mucho más rápido
+          que ir todo el tiempo a la base de datos “lenta”.
+        </p>
+        <p>
+          Soporta dos motores: Redis y Memcached.
+        </p>
+
+        <h3>Redis vs Memcached</h3>
+
+        <section class="csv-block" aria-labelledby="elasticache-claves">
+          <h2 id="elasticache-claves">ElastiCache: Redis vs Memcached</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Motor</th>
+                  <th>Características</th>
+                  <th>Casos de uso típicos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Redis</td>
+                  <td>
+                    Ofrece estructuras avanzadas como listas, sets, contadores,
+                    pub/sub, TTL por clave, etc.
+                  </td>
+                  <td>
+                    Sesiones de usuario, rankings en tiempo real,
+                    colas ligeras, mensajería en vivo, contadores globales.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Memcached</td>
+                  <td>
+                    Más simple, muy rápido, ideal para caché temporal de lectura.
+                  </td>
+                  <td>
+                    Guardar resultados de consultas frecuentes para no ir siempre a la base principal.
+                    Datos que cambian rápido y no necesitan estructuras complejas.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          ¿Por qué usar caché?
+        </p>
+        <ul>
+          <li>Reduce la carga en la base de datos principal.</li>
+          <li>Acelera el tiempo de respuesta de la app.</li>
+          <li>Mejora experiencia de usuario (todo “se siente más rápido”).</li>
+        </ul>
+
+        <p>
+          Resumen mental:
+          <strong>ElastiCache = “te doy datos desde RAM para que respondas casi instantáneo”.</strong>
+        </p>
+      </article>
+
+      <!-- 5. Neptune -->
+      <article class="card">
+        <h2>5. Amazon Neptune</h2>
+        <p>
+          Amazon Neptune es una base de datos de grafos administrada.
+          Una base de datos de grafos se enfoca en <em>relaciones</em> entre elementos.
+        </p>
+        <p>
+          Con Neptune puedes modelar y consultar redes complejas de conexiones:
+          quién conoce a quién, qué depende de qué, qué está relacionado con qué.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Redes sociales: “amigos de amigos”, recomendaciones de conexión.</li>
+          <li>Detección de fraudes: ver relaciones sospechosas entre cuentas/transacciones.</li>
+          <li>Mapeo de dependencias entre microservicios.</li>
+          <li>Catálogos de conocimiento / grafos de conocimiento.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="neptune-claves">
+          <h2 id="neptune-claves">Amazon Neptune: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo mental</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Base de grafos</td>
+                  <td>Guarda nodos y relaciones (edges) entre nodos.</td>
+                  <td>Usuario A → compró → Producto X → mismo vendedor que → Producto Y.</td>
+                </tr>
+                <tr>
+                  <td>Análisis de relaciones</td>
+                  <td>Consulta caminos y conexiones rápidamente.</td>
+                  <td>“¿Cómo está conectado este usuario con otros 3 sospechosos?”</td>
+                </tr>
+                <tr>
+                  <td>Administrado</td>
+                  <td>AWS maneja parches, backups, replicación.</td>
+                  <td>No levantas y mantienes tu propio cluster de grafos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>Neptune = base de datos de relaciones/conexiones (grafos) administrada por AWS.</strong>
+        </p>
+      </article>
+
+      <!-- 6. RDS -->
+      <article class="card">
+        <h2>6. Amazon RDS</h2>
+        <p>
+          Amazon RDS (Relational Database Service) es el servicio administrado de bases de datos relacionales.
+        </p>
+        <p>
+          “Relacional” significa que los datos se organizan en tablas con filas y columnas
+          (como una hoja de cálculo bien estructurada) y puedes usar SQL para consultarlos.
+        </p>
+        <p>
+          RDS soporta varios motores relacionales conocidos como MySQL, PostgreSQL, MariaDB,
+          Oracle Database y SQL Server, además de Aurora.
+        </p>
+
+        <h3>¿Para qué se usa RDS?</h3>
+        <ul>
+          <li>Aplicaciones web clásicas (login, usuarios, órdenes, pagos).</li>
+          <li>Sistemas internos tipo ERP / contabilidad / inventario.</li>
+          <li>Cuando necesitas transacciones ACID consistentes.</li>
+        </ul>
+
+        <h3>¿Por qué usar RDS en vez de instalar la base tú mismo en EC2?</h3>
+        <ul>
+          <li>AWS se encarga de backups automáticos.</li>
+          <li>Escala verticalmente y horizontalmente (read replicas).</li>
+          <li>Parches de seguridad gestionados.</li>
+          <li>Alta disponibilidad Multi-AZ sin que tú armes la replicación.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="rds-claves">
+          <h2 id="rds-claves">Amazon RDS: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Atributo</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo práctico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Relacional (tablas)</td>
+                  <td>Datos estructurados con esquema claro.</td>
+                  <td>Tabla Usuarios, Tabla Pedidos, Tabla Pagos.</td>
+                </tr>
+                <tr>
+                  <td>Administrado</td>
+                  <td>No administras el motor a bajo nivel.</td>
+                  <td>No instalas parches manualmente en el servidor DB.</td>
+                </tr>
+                <tr>
+                  <td>Multi-AZ</td>
+                  <td>Puede replicar en otra zona para alta disponibilidad.</td>
+                  <td>Si cae una AZ, tu base sigue viva.</td>
+                </tr>
+                <tr>
+                  <td>Varios motores soportados</td>
+                  <td>MySQL, PostgreSQL, MariaDB, SQL Server, Oracle, Aurora.</td>
+                  <td>Eliges el que ya usa tu app.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>RDS = “quiero una base relacional seria con SQL, pero no quiero administrarla yo”.</strong>
+        </p>
+      </article>
+
+      <!-- Resumen general -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="db-mapa">
+          <h2 id="db-mapa">Mapa mental de bases de datos en AWS</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Tipo de base</th>
+                  <th>Palabras clave</th>
+                  <th>Úsalo cuando…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RDS</td>
+                  <td>Relacional administrada (SQL)</td>
+                  <td>tablas · transacciones · multi-AZ</td>
+                  <td>App tradicional con usuarios, pedidos, pagos.</td>
+                </tr>
+                <tr>
+                  <td>Aurora</td>
+                  <td>Relacional compatible MySQL/PostgreSQL optimizada por AWS</td>
+                  <td>alto rendimiento · alta disponibilidad</td>
+                  <td>Necesitas SQL rápido y escalable sin reescribir tu app.</td>
+                </tr>
+                <tr>
+                  <td>DynamoDB</td>
+                  <td>NoSQL clave-valor / documento</td>
+                  <td>latencia baja · escala masiva · serverless</td>
+                  <td>Millones de requests por segundo, sesiones, carritos.</td>
+                </tr>
+                <tr>
+                  <td>DocumentDB</td>
+                  <td>Documentos JSON/BSON</td>
+                  <td>colecciones · esquema flexible</td>
+                  <td>Perfiles de usuario, catálogos con atributos variables.</td>
+                </tr>
+                <tr>
+                  <td>ElastiCache (Redis/Memcached)</td>
+                  <td>Cache en memoria</td>
+                  <td>muy rápido · RAM · sesiones</td>
+                  <td>Necesitas respuesta en milisegundos, rankings en vivo, contadores.</td>
+                </tr>
+                <tr>
+                  <td>Neptune</td>
+                  <td>Base de grafos</td>
+                  <td>relaciones · conexiones · grafos</td>
+                  <td>Redes sociales, fraude, relaciones complejas entre nodos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Forma rápida de recordarlo:
+          <br>
+          <strong>RDS/Aurora → Tablas y SQL.</strong><br>
+          <strong>DynamoDB → Clave-valor súper rápido y serverless.</strong><br>
+          <strong>DocumentDB → Documentos tipo JSON estilo Mongo.</strong><br>
+          <strong>ElastiCache → Datos calientes en RAM.</strong><br>
+          <strong>Neptune → Relaciones entre nodos (grafos).</strong>
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>
