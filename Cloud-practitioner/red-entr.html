@@ -1,0 +1,237 @@
+<!-- redes-entrega-contenido.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Redes y Entrega de Contenido</title>
+  <style>
+    :root {
+      --bg:#0b0f14; --surface:#151c25; --accent:#3ba6f7; --accent2:#67e8f9; --accent3:#a78bfa;
+      --text:#e9eef6; --muted:#9db0c5;
+      --radius:18px; --shadow:0 12px 30px rgba(59,166,247,0.15);
+      --border:1px solid rgba(255,255,255,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box;}html,body{height:100%;margin:0;}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%,#102843 0%,transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%,#153b5b 0%,transparent 60%),
+        var(--bg);
+      color:var(--text);line-height:1.6;
+    }
+    header.site-header{position:sticky;top:0;z-index:50;background:rgba(23,33,49,0.75);backdrop-filter:saturate(1.2) blur(10px);border-bottom:var(--border);}
+    nav.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;}
+    .brand{display:flex;align-items:center;gap:12px;}
+    .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent)0%,var(--accent2)60%,var(--accent3)100%);box-shadow:0 6px 16px rgba(167,139,250,.35);object-fit:cover;}
+    .brand h2{font-size:18px;margin:0;letter-spacing:.3px;}
+    .menu a{text-decoration:none;font-weight:600;margin-left:12px;padding:8px 12px;border-radius:999px;color:var(--text);transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease;}
+    .menu a:hover{background:var(--surface);box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px);}
+    .hero{max-width:1100px;margin:28px auto 0;padding:24px 16px;display:grid;gap:18px;grid-template-columns:1fr;}
+    .hero-card{background:linear-gradient(180deg,#0e141b,#0b0f14);border:var(--border);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;}
+    .title{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px,3.5vw,38px);margin:0 0 6px;letter-spacing:.4px;}
+    .badge{font-size:12px;font-weight:700;letter-spacing:.6px;background:var(--accent);color:#071019;padding:6px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(59,166,247,.32);}
+    .lead{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,2.4vw,18px);}
+    .hero-image{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:400px;justify-self:center;}
+    main{padding:12px 16px 48px;}
+    .grid{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr;}
+    .card{background:var(--surface);border:var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+    .card h2{margin:0 0 6px;font-size:20px;}
+    .card p{margin:6px 0 12px;color:var(--muted);}
+    .csv-block{max-width:1100px;margin:28px auto;padding:16px;background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .csv-block h2{margin:0 0 12px;color:var(--accent2);text-align:center;font-size:clamp(18px,2vw,22px);}
+    .csv-wrap{overflow:auto;}
+    .csvlike{width:100%;min-width:700px;border-collapse:collapse;font-size:0.9rem;color:var(--text);background:linear-gradient(180deg,#0e141b,#0b0f14);}
+    .csvlike thead th{position:sticky;top:0;background:#111823;color:var(--accent);text-align:left;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;vertical-align:top;white-space:nowrap;}
+    .csvlike td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.06);vertical-align:top;}
+    .csvlike td:last-child,.csvlike th:last-child{border-right:none;}
+    .csvlike tbody tr:hover{background:rgba(59,166,247,.06);}
+    footer.site-footer{max-width:1100px;margin:28px auto 40px;padding:0 16px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
+    @media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;align-items:start;}.hero-image{width:100%;}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Principal">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h2>Study Cloud</h2>
+    </div>
+    <div class="menu" role="navigation">
+      <a href="../../index.html">inicio</a>
+      <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-card">
+    <h2 class="title" id="hero-titulo">
+      REDES Y ENTREGA DE CONTENIDO
+      <span class="badge">Conectividad · Latencia · CDN</span>
+    </h2>
+    <p class="lead">
+      Todo lo relacionado a exponer APIs, enrutar tráfico,
+      acelerar contenido y conectar tu red local con AWS de forma segura.
+    </p>
+  </div>
+  <img src="./1.png" alt="Redes, CDN y conectividad híbrida en AWS" class="hero-image" loading="lazy">
+</section>
+
+<main>
+  <div class="grid">
+
+    <article class="card">
+      <h2>API Gateway</h2>
+      <p>
+        Servicio administrado para crear, publicar, mantener y asegurar APIs.
+      </p>
+      <ul>
+        <li><strong>HTTP API:</strong> Más barata y rápida para apps modernas simples.</li>
+        <li><strong>REST API:</strong> Funciones completas: auth, caché, validación.</li>
+        <li><strong>WebSocket API:</strong> Comunicación bidireccional en tiempo real.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Amazon CloudFront</h2>
+      <p>
+        CDN (Content Delivery Network) que distribuye contenido cerca del usuario final,
+        usando edge locations. Mejora velocidad y seguridad.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>AWS Direct Connect</h2>
+      <p>
+        Conexión de red privada dedicada entre tu data center on-premises y AWS.
+        Alta velocidad, baja latencia.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>AWS Global Accelerator</h2>
+      <p>
+        Optimiza la latencia y disponibilidad de tu aplicación usando la red global de AWS,
+        dirigiendo al usuario a la región más cercana.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>AWS PrivateLink</h2>
+      <p>
+        Conecta de forma privada a servicios alojados en AWS sin exponer tráfico a internet público.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>Amazon Route 53</h2>
+      <p>
+        Servicio DNS: registra dominios, traduce nombres en direcciones IP
+        y dirige tráfico según reglas (routing).
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>AWS Transit Gateway</h2>
+      <p>
+        Puerta de enlace centralizada para conectar múltiples VPCs y redes locales.
+        Simplifica topologías grandes.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>Amazon VPC</h2>
+      <p>
+        Red virtual privada dentro de AWS. Tú controlas subredes, ruteo, firewalls.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>VPNs</h2>
+      <ul>
+        <li><strong>AWS VPN (Site-to-Site VPN):</strong> Conecta tu red local con tu VPC vía túnel cifrado IPsec.</li>
+        <li><strong>AWS Client VPN:</strong> Permite que usuarios individuales se conecten remotamente a la red privada.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Resumen rápido tipo examen</h2>
+      <section class="csv-block" aria-labelledby="net-mapa">
+        <h2 id="net-mapa">Mapa mental: Redes y Entrega de Contenido</h2>
+        <div class="csv-wrap">
+          <table class="csvlike">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Función</th>
+                <th>Clave mental</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>API Gateway</td>
+                <td>Publicar y proteger APIs</td>
+                <td>HTTP / REST / WebSocket</td>
+              </tr>
+              <tr>
+                <td>CloudFront</td>
+                <td>CDN global</td>
+                <td>Menos latencia</td>
+              </tr>
+              <tr>
+                <td>Direct Connect</td>
+                <td>Enlace privado dedicado</td>
+                <td>No pasa por internet público</td>
+              </tr>
+              <tr>
+                <td>Global Accelerator</td>
+                <td>Mejorar latencia y disponibilidad</td>
+                <td>Ruta al endpoint óptimo global</td>
+              </tr>
+              <tr>
+                <td>PrivateLink</td>
+                <td>Acceso privado a servicios</td>
+                <td>Sin exponer IPs públicas</td>
+              </tr>
+              <tr>
+                <td>Route 53</td>
+                <td>DNS y routing</td>
+                <td>Nombre → IP</td>
+              </tr>
+              <tr>
+                <td>Transit Gateway</td>
+                <td>Conectar muchas VPC/redes</td>
+                <td>Hub central</td>
+              </tr>
+              <tr>
+                <td>VPC</td>
+                <td>Tu red privada en AWS</td>
+                <td>Subredes, ruteo, SG, NACL</td>
+              </tr>
+              <tr>
+                <td>Site-to-Site VPN</td>
+                <td>Red local ↔ VPC</td>
+                <td>Túnel cifrado</td>
+              </tr>
+              <tr>
+                <td>Client VPN</td>
+                <td>Usuario ↔ Red privada AWS</td>
+                <td>Acceso remoto seguro</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© 2025 Study Cloud</span>
+  <span>Hecho con ☁️ y mucha práctica</span>
+</footer>
+</body>
+</html>

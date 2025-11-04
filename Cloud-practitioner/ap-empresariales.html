@@ -1,0 +1,446 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Aplicaciones Empresariales</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h2 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn{
+      appearance: none; border: none; cursor: pointer;
+      padding: 12px 16px; border-radius: 14px; font-weight: 700;
+      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #071019; box-shadow: 0 10px 22px rgba(40, 101, 199, 0.28);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border: var(--border);
+    }
+    .btn-ghost:hover{ box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+
+    /* =========================
+       Bloques tipo CSV / tablas
+       ========================= */
+    .csv-block{ max-width: 900px; margin: 28px auto; padding: 16px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .csv-block h2{ margin: 0 0 12px; color: var(--accent2); text-align: center; font-size: clamp(18px, 2vw, 22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{ width: 100%; border-collapse: collapse; font-size: 0.95rem; color: var(--text); background: linear-gradient(180deg, #0e141b, #0b0f14); }
+    .csvlike thead th{ position: sticky; top: 0; background: #111823; color: var(--accent); text-align: left; font-weight: 700; letter-spacing: .2px; border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 12px; }
+    .csvlike td{ padding: 10px 12px; border-top: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    .csvlike td:last-child, .csvlike th:last-child{ border-right: none; }
+    .csvlike tbody tr:hover{ background: rgba(59,166,247,.06); }
+    .csvlike code{ background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; color: var(--accent3); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        Aplicaciones Empresariales
+        
+      </h2>
+      <p class="lead">
+        Estos servicios de AWS están pensados para necesidades reales de negocio:
+        atención al cliente, comunicaciones con usuarios, soporte técnico, confirmaciones de pedidos,
+        notificaciones de cuenta, etc.
+      </p>
+      <p class="lead">
+        La idea es: en lugar de construir todo desde cero (call center, sistema de tickets, servidor de correo),
+        AWS ya te da bloques listos que tú solo configuras y conectas a tu aplicación.
+      </p>
+      <p class="lead">
+        Vamos a ver dos servicios claves que suelen salir en examen y también en escenarios reales:
+        Amazon Connect (contact center) y Amazon SES (email transaccional).
+      </p>
+    </div>
+
+    <img
+      src="./ap.png"
+      alt="Interacción entre clientes y servicios empresariales en AWS"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- 1. Amazon Connect -->
+      <article class="card">
+        <h2>1. Amazon Connect</h2>
+        <p>
+          Amazon Connect es un servicio administrado de <strong>centro de contacto (contact center)</strong>.
+          Básicamente: es la plataforma para manejar llamadas de clientes, chats, mensajes y tareas de soporte
+          sin tener que montar una central telefónica física.
+        </p>
+        <p>
+          Lo usan empresas que tienen soporte técnico, ventas telefónicas, servicio al cliente,
+          mesa de ayuda, recuperación de deudas, etc.
+        </p>
+
+        <h3>¿Qué hace?</h3>
+        <ul>
+          <li>Recibe llamadas telefónicas de clientes.</li>
+          <li>Maneja chat en vivo y mensajería.</li>
+          <li>Asigna los contactos a los agentes disponibles (enrutamiento inteligente).</li>
+          <li>Graba interacciones para auditoría / calidad.</li>
+          <li>Genera tareas automáticas para el equipo (por ejemplo: “hacer seguimiento a este caso”).</li>
+          <li>Puede usar bots/voz con IA para responder cosas comunes sin persona humana.</li>
+        </ul>
+
+        <h3>Beneficios para una empresa</h3>
+        <ul>
+          <li>No tienes que comprar hardware de call center ni PBX.</li>
+          <li>Pagas según uso (pay as you go).</li>
+          <li>Escala de forma global si tienes clientes en varios países.</li>
+          <li>Se integra con otros sistemas: CRM, tickets, base de clientes, etc.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="connect-resumen">
+          <h2 id="connect-resumen">Amazon Connect: vista rápida</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Función</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo práctico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Centro de llamadas (voz)</td>
+                  <td>Recibe/dirige llamadas entrantes y salientes.</td>
+                  <td>Soporte técnico 24/7 para clientes.</td>
+                </tr>
+                <tr>
+                  <td>Chat / Mensajería</td>
+                  <td>El cliente escribe en web o app y habla con un agente.</td>
+                  <td>Chat de “¿Necesitas ayuda?” en tu tienda online.</td>
+                </tr>
+                <tr>
+                  <td>Enrutamiento inteligente</td>
+                  <td>Asigna el cliente al agente correcto según el tipo de problema.</td>
+                  <td>Clientes VIP van a un equipo especial de soporte premium.</td>
+                </tr>
+                <tr>
+                  <td>Automatización / Tareas</td>
+                  <td>Crea tareas para seguimiento interno.</td>
+                  <td>“Llamar al cliente mañana si no pagó la factura”.</td>
+                </tr>
+                <tr>
+                  <td>Analítica / Grabación</td>
+                  <td>Graba llamadas y analiza calidad.</td>
+                  <td>Evaluar si el soporte está siguiendo el guion oficial.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:  
+          <strong>Amazon Connect = Call center + chat + enrutamiento + grabación + automatización, todo administrado por AWS.</strong>
+        </p>
+      </article>
+
+      <!-- 2. Amazon SES -->
+      <article class="card">
+        <h2>2. Amazon SES (Simple Email Service)</h2>
+        <p>
+          Amazon SES es el servicio de <strong>envío de correos a gran escala</strong>.
+          Está pensado para email transaccional (recuperar contraseña, confirmación de compra, estado de envío)
+          y también email masivo (campañas, avisos a clientes).
+        </p>
+        <p>
+          En vez de montar tu propio servidor SMTP, reputación, dominios, etc., SES lo maneja por ti.
+          Tú solo llamas a la API o usas SMTP de SES y el correo se manda.
+        </p>
+
+        <h3>¿Qué hace SES?</h3>
+        <ul>
+          <li>Envía emails automáticos desde tu app (por ejemplo: “Tu pedido fue enviado”).</li>
+          <li>Permite enviar campañas a muchos destinatarios.</li>
+          <li>Maneja reputación y entrega (para que no termine todo en SPAM).</li>
+          <li>Puede recibir respuestas (inbound email) y procesarlas.</li>
+          <li>Te da métricas: tasas de apertura, rebotes, quejas.</li>
+        </ul>
+
+        <h3>¿Por qué las empresas lo usan?</h3>
+        <ul>
+          <li>Escala masiva (miles o millones de correos).</li>
+          <li>Costo bajo comparado con servicios de mailing marketing externos.</li>
+          <li>Se integra fácil con Lambda, aplicaciones web, e-commerce, CRM, etc.</li>
+          <li>Te deja usar tu propio dominio verificado (por ejemplo: <code>notificaciones@mitienda.com</code>).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="ses-usos">
+          <h2 id="ses-usos">Amazon SES: casos comunes</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Tipo de correo</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo real</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Transaccional</td>
+                  <td>Acciones individuales ligadas a un usuario específico.</td>
+                  <td>“Tu código de verificación es 823911”.</td>
+                </tr>
+                <tr>
+                  <td>Notificaciones de cuenta</td>
+                  <td>Alertas importantes relacionadas al uso del servicio.</td>
+                  <td>“Detectamos inicio de sesión desde un nuevo dispositivo”.</td>
+                </tr>
+                <tr>
+                  <td>Confirmación de compra</td>
+                  <td>Recibo / factura / estado del pedido.</td>
+                  <td>“Gracias por tu compra. Orden #55291 enviada”.</td>
+                </tr>
+                <tr>
+                  <td>Campañas / Marketing</td>
+                  <td>Mensajes masivos a una lista grande de clientes.</td>
+                  <td>“Oferta del fin de semana -20% en toda la tienda”.</td>
+                </tr>
+                <tr>
+                  <td>Soporte automatizado</td>
+                  <td>Respuestas automáticas tipo ticket.</td>
+                  <td>“Hemos recibido tu solicitud, te responderemos en 24h”.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:  
+          <strong>Amazon SES = servidor de correo profesional listo para producción, escalable, medible y con buena reputación de entrega.</strong>
+        </p>
+      </article>
+
+      <!-- Comparación -->
+      <article class="card">
+        <h2>Resumen rápido para examen</h2>
+
+        <section class="csv-block" aria-labelledby="comparacion-apps">
+          <h2 id="comparacion-apps">Comparación mental rápida</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol principal</th>
+                  <th>Palabras clave</th>
+                  <th>Ejemplo típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Amazon Connect</td>
+                  <td>Centro de contacto en la nube.</td>
+                  <td>llamadas · chat · agentes · enrutamiento</td>
+                  <td>Soporte al cliente 24/7 sin montar infraestructura física.</td>
+                </tr>
+                <tr>
+                  <td>Amazon SES</td>
+                  <td>Plataforma de correo masivo/transaccional.</td>
+                  <td>email a escala · notificaciones · recibos</td>
+                  <td>Enviar confirmaciones de compra y correos de recuperación de contraseña.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Piensa así antes del examen:
+          <br>
+          <strong>Connect</strong> = hablar con el cliente en tiempo real (voz/chat).  
+          <br>
+          <strong>SES</strong> = enviarle correos automáticos después (“gracias por llamar, aquí está el resumen de tu caso”).
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>

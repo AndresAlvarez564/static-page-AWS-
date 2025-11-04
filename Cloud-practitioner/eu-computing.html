@@ -1,0 +1,249 @@
+<!-- end-user-computing.html -->
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — AWS End User Computing</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2); outline-offset: 2px; border-radius: 8px;
+    }
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75);
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto; display:flex; align-items:center; justify-content:space-between;
+      padding:12px 16px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo {
+      width:42px; height:42px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow:0 6px 16px rgba(167,139,250,.35); object-fit:cover;
+    }
+    .brand h2 { font-size:18px; margin:0; letter-spacing:.3px; }
+    .menu a{
+      text-decoration:none; font-weight:600; margin-left:12px;
+      padding:8px 12px; border-radius:999px; color:var(--text);
+      transition:transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background:var(--surface); box-shadow:0 6px 16px rgba(0,0,0,.2); transform:translateY(-1px);
+    }
+    .hero {
+      max-width:1100px; margin:28px auto 0; padding:24px 16px;
+      display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,#0e141b,#0b0f14);
+      border:var(--border); border-radius:calc(var(--radius) + 6px);
+      box-shadow:var(--shadow); padding:28px;
+    }
+    .title{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:clamp(24px,3.5vw,38px); margin:0 0 6px; letter-spacing:.4px;
+    }
+    .badge{
+      font-size:12px; font-weight:700; letter-spacing:.6px;
+      background:var(--accent); color:#071019;
+      padding:6px 10px; border-radius:999px;
+      box-shadow:0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{ margin:10px 0 0; color:var(--muted); font-size:clamp(15px,2.4vw,18px); }
+    .hero-image{
+      width:100%; border-radius:var(--radius); box-shadow:var(--shadow);
+      object-fit:cover; max-height:400px; justify-self:center;
+    }
+    main { padding:12px 16px 48px; }
+    .grid {
+      max-width:1100px; margin:0 auto; display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    .card {
+      background:var(--surface); border:var(--border); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadow);
+    }
+    .card h2 { margin:0 0 6px; font-size:20px; }
+    .card p { margin:6px 0 12px; color:var(--muted); }
+
+    .csv-block{ max-width:1100px; margin:28px auto; padding:16px;
+      background:var(--surface); border:var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .csv-block h2{ margin:0 0 12px; color:var(--accent2); text-align:center; font-size:clamp(18px,2vw,22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{
+      width:100%; min-width:700px;
+      border-collapse:collapse; font-size:0.9rem;
+      color:var(--text); background:linear-gradient(180deg,#0e141b,#0b0f14);
+    }
+    .csvlike thead th{
+      position:sticky; top:0; background:#111823; color:var(--accent);
+      text-align:left; font-weight:700; letter-spacing:.2px;
+      border-bottom:1px solid rgba(255,255,255,.12); padding:10px 12px; vertical-align:top; white-space:nowrap;
+    }
+    .csvlike td{
+      padding:10px 12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      border-right:1px solid rgba(255,255,255,.06);
+      vertical-align:top;
+    }
+    .csvlike td:last-child,.csvlike th:last-child{ border-right:none; }
+    .csvlike tbody tr:hover{ background:rgba(59,166,247,.06); }
+
+    footer.site-footer{
+      max-width:1100px; margin:28px auto 40px; padding:0 16px;
+      color:var(--muted); font-size:14px;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+
+    @media (min-width:820px){
+      .hero{ grid-template-columns:1.2fr .8fr; align-items:start; }
+      .hero-image{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        AWS END USER COMPUTING
+        
+      </h2>
+      <p class="lead">
+        Servicios que permiten usar aplicaciones y escritorios completos desde la nube,
+        sin necesidad de instalar nada pesado en tu PC local.
+      </p>
+      <p class="lead">
+        Ideal para trabajo remoto, BYOD (trae tu propio dispositivo), seguridad y acceso controlado.
+      </p>
+    </div>
+    <img src="./eu.png" alt="Streaming de aplicaciones y escritorios virtuales en la nube" class="hero-image" loading="lazy">
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <article class="card">
+        <h2>1. Amazon AppStream 2.0</h2>
+        <p>
+          Servicio de streaming de aplicaciones y escritorios. Ejecutas el software en la nube
+          y lo usas desde cualquier dispositivo, sin instalarlo localmente.
+        </p>
+        <ul>
+          <li>Evita instalar apps pesadas en laptops débiles.</li>
+          <li>Ideal para software corporativo/licenciado que no quieres copiar.</li>
+          <li>Experiencia similar a “app local”, pero realmente corre en AWS.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>2. Amazon WorkSpaces</h2>
+        <p>
+          Servicio de escritorio virtual administrado. Básicamente, te da una PC remota en AWS
+          a la que accedes desde donde estés.
+        </p>
+        <ul>
+          <li>Escritorio persistente tipo Windows/Linux en la nube.</li>
+          <li>Acceso seguro desde cualquier lugar.</li>
+          <li>Ideal para trabajo remoto o laboratorios de empresa.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. Amazon WorkSpaces Secure Browser</h2>
+        <p>
+          Navegador seguro administrado por AWS. Permite acceder a apps web
+          sin usar el navegador local de tu máquina.
+        </p>
+        <ul>
+          <li>Aíslas el acceso web en la nube, no en tu laptop.</li>
+          <li>Protege contra fugas de datos y malware del navegador.</li>
+          <li>Útil en ambientes con datos sensibles o acceso restringido.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="euc-mapa">
+          <h2 id="euc-mapa">Mapa mental: End User Computing</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol</th>
+                  <th>Úsalo cuando…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AppStream 2.0</td>
+                  <td>Streaming de apps en la nube</td>
+                  <td>No quieres instalar la app en cada máquina.</td>
+                </tr>
+                <tr>
+                  <td>WorkSpaces</td>
+                  <td>Escritorio virtual completo</td>
+                  <td>Necesitas un “PC corporativo” accesible desde cualquier lado.</td>
+                </tr>
+                <tr>
+                  <td>Secure Browser</td>
+                  <td>Navegador seguro aislado</td>
+                  <td>Quieres navegar apps web sin exponer tu equipo local.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+</body>
+</html>

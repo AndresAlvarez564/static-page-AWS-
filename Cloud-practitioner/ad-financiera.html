@@ -1,0 +1,527 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Administración Financiera en la Nube</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h2 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+
+    /* =========================
+       Bloques tipo CSV / tablas
+       ========================= */
+    .csv-block{ max-width: 900px; margin: 28px auto; padding: 16px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .csv-block h2{ margin: 0 0 12px; color: var(--accent2); text-align: center; font-size: clamp(18px, 2vw, 22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{ width: 100%; border-collapse: collapse; font-size: 0.95rem; color: var(--text); background: linear-gradient(180deg, #0e141b, #0b0f14); }
+    .csvlike thead th{ position: sticky; top: 0; background: #111823; color: var(--accent); text-align: left; font-weight: 700; letter-spacing: .2px; border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 12px; }
+    .csvlike td{ padding: 10px 12px; border-top: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    .csvlike td:last-child, .csvlike th:last-child{ border-right: none; }
+    .csvlike tbody tr:hover{ background: rgba(59,166,247,.06); }
+    .csvlike code{ background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; color: var(--accent3); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        Administración Financiera en la Nube
+       
+      </h2>
+      <p class="lead">
+        AWS te da herramientas para controlar cuánto gastas, predecir cuánto vas a gastar
+        y evitar sorpresas en la factura.
+      </p>
+      <p class="lead">
+        Estos servicios son básicos para examen y también para no quebrarte en la vida real:
+        presupuesto, reportes de uso, análisis de tendencias y compra de soluciones listas.
+      </p>
+      <p class="lead">
+        Objetivo final: pagar solo lo necesario, entender en qué se va el dinero y justificar costos al equipo o al jefe.
+      </p>
+    </div>
+
+    <img
+      src="./finan.png"
+      alt="Panel financiero y optimización de costos en la nube"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- 1. AWS Budgets -->
+      <article class="card">
+        <h2>1. AWS Budgets</h2>
+        <p>
+          AWS Budgets es el servicio que te permite crear presupuestos y alertas.
+          Tú le dices: “no quiero pasar de 20 USD al mes en EC2” y él te avisa si estás llegando a ese límite.
+        </p>
+        <p>
+          También puedes hacer presupuestos por tipo de uso (“no quiero pasar de X horas de Lambda”
+          o “tanta transferencia de datos”) no solo por dinero.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Evitar gastar más de lo esperado.</li>
+          <li>Recibir alertas tempranas cuando el costo se dispara.</li>
+          <li>Definir límites por servicio, proyecto o equipo.</li>
+          <li>Controlar uso de Free Tier para no salirte sin darte cuenta.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="budgets-resumen">
+          <h2 id="budgets-resumen">AWS Budgets: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Función</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo práctico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Presupuesto de costo</td>
+                  <td>Define un tope mensual, diario o anual en USD.</td>
+                  <td>“Máximo 15 USD este mes en pruebas.”</td>
+                </tr>
+                <tr>
+                  <td>Alertas</td>
+                  <td>Te manda aviso (email / SNS) si te acercas o superas el presupuesto.</td>
+                  <td>“Ya gastaste 80% de tu límite.”</td>
+                </tr>
+                <tr>
+                  <td>Presupuesto de uso</td>
+                  <td>Controla cantidades de recursos, no sólo dinero.</td>
+                  <td>“Menos de 100 horas t2.micro en dev.”</td>
+                </tr>
+                <tr>
+                  <td>Presupuesto de RI/Savings Plans</td>
+                  <td>Monitorea si estás usando lo que compraste con descuento.</td>
+                  <td>No pagar de más por instancias reservadas que no usas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>AWS Budgets = “avísame si me paso de lo que planeé gastar o usar”.</strong>
+        </p>
+      </article>
+
+      <!-- 2. Cost and Usage Report -->
+      <article class="card">
+        <h2>2. AWS Cost and Usage Report (CUR)</h2>
+        <p>
+          El Cost and Usage Report (normalmente llamado “CUR”) es el informe más detallado de costos y uso.
+          Literalmente, línea por línea: quién gastó qué, en qué servicio, en qué región, a qué hora.
+        </p>
+        <p>
+          Se puede exportar a S3 para que luego lo analices con Athena, Redshift o herramientas externas.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Auditoría y contabilidad seria.</li>
+          <li>Cobrar internamente a cada área/cliente (“cost allocation”).</li>
+          <li>Ver patrones de consumo y hacer pronóstico realista.</li>
+          <li>Justificar facturas: “esto se gastó en S3 Glacier en us-east-1 por backups legales”.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="cur-resumen">
+          <h2 id="cur-resumen">Cost and Usage Report: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Detalle granular</td>
+                  <td>Nivel “cada hora / cada recurso”. Muy fino.</td>
+                  <td>“Esta EC2 específica gastó tanto el 15 de octubre.”</td>
+                </tr>
+                <tr>
+                  <td>Exportable a S3</td>
+                  <td>Lo guardas como archivo para análisis posterior.</td>
+                  <td>Después lo consultas con Athena usando SQL.</td>
+                </tr>
+                <tr>
+                  <td>Pronóstico</td>
+                  <td>Ayuda a estimar gasto futuro según patrones de uso.</td>
+                  <td>Planear presupuesto del próximo mes.</td>
+                </tr>
+                <tr>
+                  <td>Visibilidad multi-cuenta</td>
+                  <td>En organizaciones grandes puedes ver costos por cuenta, etiqueta, proyecto.</td>
+                  <td>“Cuenta dev vs cuenta producción”.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>CORAZÓN contable. CUR = “dame cada centavo, de dónde salió y por qué”.</strong>
+        </p>
+      </article>
+
+      <!-- 3. AWS Marketplace -->
+      <article class="card">
+        <h2>3. AWS Marketplace</h2>
+        <p>
+          AWS Marketplace es una tienda de software lista para desplegar en tu cuenta AWS.
+          Puedes encontrar soluciones de seguridad, monitoreo, bases de datos, análisis, herramientas de backup,
+          machine learning, etc.
+        </p>
+        <p>
+          En lugar de instalar todo manualmente y configurar licencias, acá eliges el producto,
+          lo suscribes y lo despliegas directamente (EC2 AMI, contenedor, SaaS, etc.).
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Acelerar proyectos comprando soluciones listas (por ejemplo: firewall virtual).</li>
+          <li>Evitar contratos largos: pagas con el mismo billing de AWS.</li>
+          <li>Estándar empresarial: software aprobado, versiones mantenidas, soporte comercial.</li>
+          <li>Encontrar software especializado sin levantar infra desde cero.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="marketplace-resumen">
+          <h2 id="marketplace-resumen">Marketplace: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Elemento</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo real</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Catálogo de software</td>
+                  <td>Soluciones listas de terceros y de socios.</td>
+                  <td>Firewall, WAF, base de datos comercial ya empaquetada.</td>
+                </tr>
+                <tr>
+                  <td>Despliegue rápido</td>
+                  <td>Instalas directo en tu cuenta.</td>
+                  <td>Levantar un stack de monitoreo en minutos.</td>
+                </tr>
+                <tr>
+                  <td>Facturación centralizada</td>
+                  <td>Pagas vía tu factura de AWS, no contratos separados.</td>
+                  <td>Evitas procesos largos de compras/licencias.</td>
+                </tr>
+                <tr>
+                  <td>Licenciamiento flexible</td>
+                  <td>Por hora, por suscripción mensual, etc.</td>
+                  <td>Ideal para pruebas sin compromiso largo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>Marketplace = “tienda de software empresarial que se paga y se ejecuta dentro de tu AWS”.</strong>
+        </p>
+      </article>
+
+      <!-- 4. Cost Explorer -->
+      <article class="card">
+        <h2>4. AWS Cost Explorer</h2>
+        <p>
+          Cost Explorer es una herramienta visual que te muestra cómo estás gastando hoy,
+          en qué servicios, en qué cuentas, en qué regiones, y hacia dónde va la tendencia.
+        </p>
+        <p>
+          Te deja filtrar, graficar y proyectar gastos futuros. Es más visual que el Cost and Usage Report.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Ver qué servicio es el más caro ahora mismo.</li>
+          <li>Detectar aumentos raros de costo (picos inesperados).</li>
+          <li>Hacer reportes rápidos para managers / equipo financiero.</li>
+          <li>Estimar el gasto futuro si sigues usando lo mismo.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="explorer-resumen">
+          <h2 id="explorer-resumen">Cost Explorer: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Función</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo práctico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Visualización de costos</td>
+                  <td>Gráficas y reportes por servicio, región, etiqueta.</td>
+                  <td>“EC2 en us-east-1 está gastando el doble que antes.”</td>
+                </tr>
+                <tr>
+                  <td>Proyección</td>
+                  <td>Predice gasto futuro según el consumo actual.</td>
+                  <td>Planear presupuesto para el siguiente trimestre.</td>
+                </tr>
+                <tr>
+                  <td>Filtros detallados</td>
+                  <td>Filtrar por cuenta, ambiente (dev/prod), proyecto, tag.</td>
+                  <td>Ver sólo “Proyecto Analítica ML”.</td>
+                </tr>
+                <tr>
+                  <td>Identificar outliers</td>
+                  <td>Encuentra costos que se dispararon de golpe.</td>
+                  <td>Detectar un bucket S3 mal configurado que está sirviendo demasiado tráfico público.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:
+          <strong>Cost Explorer = “mirar y entender la foto actual + tendencia de tus costos”.</strong>
+        </p>
+      </article>
+
+      <!-- Resumen final -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="finops-mapa">
+          <h2 id="finops-mapa">Mapa mental de administración financiera</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol principal</th>
+                  <th>Palabras clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AWS Budgets</td>
+                  <td>Define presupuesto y te alerta si te pasas.</td>
+                  <td>límites · alertas · control preventivo</td>
+                </tr>
+                <tr>
+                  <td>AWS Cost and Usage Report (CUR)</td>
+                  <td>Reporte detallado línea por línea de uso y costos.</td>
+                  <td>auditoría · granular · exportar a S3</td>
+                </tr>
+                <tr>
+                  <td>AWS Cost Explorer</td>
+                  <td>Visualización y proyección de costos.</td>
+                  <td>gráficas · tendencias · forecast</td>
+                </tr>
+                <tr>
+                  <td>AWS Marketplace</td>
+                  <td>Catálogo de software listo para usar en AWS.</td>
+                  <td>despliegue rápido · licencias · compra centralizada</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Forma fácil de recordarlo:
+          <br>
+          <strong>Budgets = alerta temprana,</strong>
+          <strong>Cost Explorer = visual y forecast,</strong>
+          <strong>CUR = detalle contable bruto,</strong>
+          <strong>Marketplace = comprar soluciones listas dentro de AWS.</strong>
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Mensajería y Orquestación</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h2 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn{
+      appearance: none; border: none; cursor: pointer;
+      padding: 12px 16px; border-radius: 14px; font-weight: 700;
+      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #071019; box-shadow: 0 10px 22px rgba(40, 101, 199, 0.28);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border: var(--border);
+    }
+    .btn-ghost:hover{ box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+
+    /* =========================
+       Select estilizado
+       ========================= */
+    .select{ max-width: 520px; width: 100%; position: relative; }
+    .label-select{ display: inline-block; margin-bottom: 8px; color: var(--muted); font-weight: 600; letter-spacing: .2px; }
+    #servicios{
+      width: 100%; padding: 12px 44px 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.06);
+      background:
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="%23e9eef6"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 12px center,
+        var(--surface);
+      color: var(--text); font: inherit; line-height: 1.4; box-shadow: var(--shadow);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+      -webkit-appearance: none; appearance: none; cursor: pointer;
+    }
+    #servicios option[disabled]{ color: #7f8ea3; }
+    #servicios:hover{ border-color: rgba(103,232,249,.35); transform: translateY(-1px); }
+    #servicios:focus-visible{ outline: 3px solid rgba(103,232,249,.55); outline-offset: 2px; }
+    #servicios:active{ transform: translateY(0); }
+    #servicios.is-invalid{ border-color: rgba(250, 82, 82, .6); box-shadow: 0 0 0 4px rgba(250, 82, 82, .15); }
+    #servicios.is-valid{ border-color: rgba(72, 187, 120, .6); box-shadow: 0 0 0 4px rgba(72, 187, 120, .15); }
+    @media (prefers-contrast: more){ #servicios{ border-color: rgba(255,255,255,.2); } #servicios:focus-visible{ outline-width: 4px; } }
+
+    /* =========================
+       Bloques tipo CSV / tablas
+       ========================= */
+    .csv-block{ max-width: 900px; margin: 28px auto; padding: 16px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .csv-block h2{ margin: 0 0 12px; color: var(--accent2); text-align: center; font-size: clamp(18px, 2vw, 22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{ width: 100%; border-collapse: collapse; font-size: 0.95rem; color: var(--text); background: linear-gradient(180deg, #0e141b, #0b0f14); }
+    .csvlike thead th{ position: sticky; top: 0; background: #111823; color: var(--accent); text-align: left; font-weight: 700; letter-spacing: .2px; border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 12px; }
+    .csvlike td{ padding: 10px 12px; border-top: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    .csvlike td:last-child, .csvlike th:last-child{ border-right: none; }
+    .csvlike tbody tr:hover{ background: rgba(59,166,247,.06); }
+    .csvlike code{ background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; color: var(--accent3); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        Mensajería y Orquestación
+        
+      </h2>
+      <p class="lead">
+        Estos servicios de AWS te ayudan a conectar piezas. Manejan eventos, mensajes y flujos de procesos entre microservicios,
+        funciones serverless, colas, APIs, y más — sin que tengas que “pegar” todo a mano con lógica complicada.
+      </p>
+      <p class="lead">
+        Piensa en esto así: tu aplicación deja de ser una sola caja gigante y se vuelve un conjunto de partes pequeñas que se comunican
+        entre sí de forma ordenada, confiable y automática.
+      </p>
+      <p class="lead">
+        En arquitectura moderna (serverless, microservicios, sistemas distribuidos) esto es crítico:
+        enrutar eventos, notificar, poner mensajes en espera y coordinar pasos.
+      </p>
+    </div>
+
+    <img
+      src="./integracion.png"
+      alt="Diagrama conceptual de eventos y flujos en AWS"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- 1. EventBridge -->
+      <article class="card">
+        <h2>1. Amazon EventBridge</h2>
+        <p>
+          EventBridge es un servicio de enrutamiento de eventos. Recibe eventos de muchas fuentes (servicios AWS, aplicaciones propias,
+          apps SaaS) y los envía al destino correcto de forma automática.
+        </p>
+        <p>
+          En lugar de que tus servicios estén preguntando todo el tiempo “¿pasó algo?”, tú publicas un evento (“usuario_creado”,
+          “pago_aprobado”, “archivo_subido”) y EventBridge se encarga de entregarlo a quienes deben reaccionar.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Integrar microservicios sin acoplarlos directamente.</li>
+          <li>Disparar Lambdas cuando ocurre algo en otro servicio.</li>
+          <li>Auditoría / monitoreo de eventos de la cuenta.</li>
+          <li>Automatizar flujos operativos (por ejemplo: cuando se crea una instancia EC2, notificar a seguridad).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="eventbridge-componentes">
+          <h2 id="eventbridge-componentes">Componentes principales de EventBridge</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo rápido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Event bus</td>
+                  <td>
+                    Canal principal por donde viajan los eventos. Puedes tener el bus <code>default</code> de tu cuenta,
+                    o buses personalizados para separar dominios.
+                  </td>
+                  <td>
+                    Un bus llamado <code>pagos-bus</code> que solo maneja eventos financieros.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Rules</td>
+                  <td>
+                    Reglas con patrones que dicen “si recibes un evento que se parece a X, mándalo a Y”.
+                    Es básicamente el filtro inteligente.
+                  </td>
+                  <td>
+                    Si el campo <code>detail.status = "APROBADO"</code>, envía a una Lambda que genera factura.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Targets</td>
+                  <td>
+                    Destinos que reciben el evento cuando la regla hace match. El target puede ser Lambda,
+                    Step Functions, SNS, SQS, etc.
+                  </td>
+                  <td>
+                    Target = una función Lambda que manda un correo al cliente.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <h3>Resumen mental</h3>
+        <p>
+          EventBridge = Autobús de eventos + Filtros (rules) + Destinos (targets).  
+          Lo publicas una vez, y todos los que “escuchan” pueden reaccionar sin hablarse directo entre sí.
+        </p>
+      </article>
+
+      <!-- 2. SNS -->
+      <article class="card">
+        <h2>2. Amazon SNS (Simple Notification Service)</h2>
+        <p>
+          SNS es un servicio de mensajería tipo <strong>publicación / suscripción</strong> (pub/sub).
+          Sirve para enviar notificaciones a múltiples destinos al mismo tiempo cuando ocurre un evento.
+        </p>
+        <p>
+          Funciona así: algo publica un mensaje en un “tema” (topic) y todos los suscriptores reciben ese mensaje.
+          Es ideal para alertas, notificaciones, avisos instantáneos.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Alertas: “Servidor caído”, “Error crítico”, “Se terminó el backup”.</li>
+          <li>Notificaciones fan-out: un mismo evento dispara varios comportamientos diferentes.</li>
+          <li>Desencadenar procesamiento en paralelo (ej: una copia va a una Lambda, otra a una cola SQS).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="sns-entregas">
+          <h2 id="sns-entregas">Destinos típicos (suscriptores de un topic SNS)</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Destino</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Correo / SMS</td>
+                  <td>Enviar mensajes directos a personas / equipos.</td>
+                  <td>Avisar al equipo on-call “la API de pagos falló”.</td>
+                </tr>
+                <tr>
+                  <td>Lambda</td>
+                  <td>Ejecutar lógica al instante sin servidores.</td>
+                  <td>Procesar un pedido y actualizar la base de datos.</td>
+                </tr>
+                <tr>
+                  <td>SQS</td>
+                  <td>Mandar el mensaje a una cola para ser procesado después (desacoplar).</td>
+                  <td>Guardar pedidos en cola para que un worker los procese con calma.</td>
+                </tr>
+                <tr>
+                  <td>HTTP(s) endpoint / webhook</td>
+                  <td>Llamar a un endpoint externo.</td>
+                  <td>Notificar a un sistema de terceros / SaaS.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <h3>Resumen mental</h3>
+        <p>
+          SNS = “Yo publico UNA VEZ en el topic ➜ TODOS los que estén suscritos reciben la notificación en tiempo casi real.”
+        </p>
+      </article>
+
+      <!-- 3. SQS -->
+      <article class="card">
+        <h2>3. Amazon SQS (Simple Queue Service)</h2>
+        <p>
+          SQS es un servicio de colas de mensajes totalmente administrado.
+          Sirve para <strong>desacoplar</strong> componentes: un servicio manda mensajes y otro servicio los recoge cuando puede.
+        </p>
+        <p>
+          En vez de obligar a un servicio A a esperar que servicio B responda al instante,
+          A deja un mensaje en la cola y sigue. B lo recoge más tarde y procesa.
+        </p>
+
+        <h3>¿Por qué esto es importante?</h3>
+        <ul>
+          <li>Evita que el sistema se caiga si hay picos de tráfico: la cola “aguanta la carga”.</li>
+          <li>Permite procesar mensajes en orden o con control de duplicados (FIFO).</li>
+          <li>Hace más fácil escalar workers que procesan tareas en segundo plano.</li>
+          <li>Reduce el acoplamiento directo entre microservicios.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="sqs-tipos">
+          <h2 id="sqs-tipos">Tipos de colas en SQS</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Tipo de cola</th>
+                  <th>Propósito</th>
+                  <th>Garantía</th>
+                  <th>Uso típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Standard Queue</td>
+                  <td>Alto rendimiento y throughput masivo.</td>
+                  <td>No garantiza orden perfecto, posible duplicado ocasional.</td>
+                  <td>Procesar millones de eventos (logs, analítica, telemetría).</td>
+                </tr>
+                <tr>
+                  <td>FIFO Queue</td>
+                  <td>First-In-First-Out, orden estricto.</td>
+                  <td>Entrega exactamente una vez y en el orden correcto.</td>
+                  <td>Pagos, facturación, pasos que no pueden desordenarse.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <h3>Resumen mental</h3>
+        <p>
+          SQS = “Guardo el mensaje hasta que alguien lo procese”.  
+          Es como una fila de espera confiable entre dos partes de tu sistema.
+        </p>
+      </article>
+
+      <!-- 4. Step Functions -->
+      <article class="card">
+        <h2>4. AWS Step Functions</h2>
+        <p>
+          Step Functions coordina varios pasos en un flujo de trabajo. Es serverless.
+          Tú defines un diagrama (estado 1 → estado 2 → decisión → espera → etc.) y el servicio se encarga de ejecutar cada paso,
+          pasar datos entre pasos y manejar errores/reintentos.
+        </p>
+        <p>
+          En lugar de escribir una mega-función con toda la lógica, cada paso puede ser, por ejemplo, una Lambda diferente,
+          un trabajo en Batch, o una llamada a otro servicio.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Flujos de negocio con múltiples pasos (“crear pedido → cobrar → enviar correo → actualizar inventario”).</li>
+          <li>Procesos que necesitan decisiones (“si el pago falla, reintentar / si pasa, continuar”).</li>
+          <li>Automatización de backends serverless complejos.</li>
+          <li>Orquestar tareas largas (ej: procesamiento de video, ML batch, etc.).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="stepfunctions-estados">
+          <h2 id="stepfunctions-estados">Tipos comunes de estados en Step Functions</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Función</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Task</td>
+                  <td>
+                    Ejecuta una acción real (por ejemplo, llama una función Lambda o un job de Batch).
+                  </td>
+                  <td>
+                    “Procesar pago con Lambda”.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Choice</td>
+                  <td>
+                    Toma decisiones tipo if/else y selecciona el siguiente paso.
+                  </td>
+                  <td>
+                    “¿El pago fue aprobado? sí → continuar / no → reintentar”.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Parallel</td>
+                  <td>
+                    Corre varias ramas en paralelo.
+                  </td>
+                  <td>
+                    Generar factura y mandar email al mismo tiempo.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Wait</td>
+                  <td>
+                    Pausa por un tiempo específico.
+                  </td>
+                  <td>
+                    Esperar 1 hora antes de volver a verificar el estado de una orden.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Fail / Succeed</td>
+                  <td>
+                    Marca el flujo como fracaso controlado o éxito final.
+                  </td>
+                  <td>
+                    Terminar el workflow con resultado claro.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <h3>Resumen mental</h3>
+        <p>
+          Step Functions = “El cerebro que dice qué paso va después de cuál, maneja errores y guarda el estado”.
+          Así conviertes lógica complicada en un flujo visual y mantenible.
+        </p>
+      </article>
+
+      <!-- Mini resumen comparativo -->
+      <article class="card">
+        <h2>Resumen rápido (para repasar antes del examen)</h2>
+        <section class="csv-block" aria-labelledby="comparacion-servicios">
+          <h2 id="comparacion-servicios">Comparación mental rápida</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol principal</th>
+                  <th>Palabras clave</th>
+                  <th>Ejemplo típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>EventBridge</td>
+                  <td>Ruteo de eventos según reglas.</td>
+                  <td>event bus · rules · targets</td>
+                  <td>“Cuando se aprueba un pago, dispara Lambda y audita”.</td>
+                </tr>
+                <tr>
+                  <td>SNS</td>
+                  <td>Broadcast / notificación masiva inmediata.</td>
+                  <td>topic · publish/subscribe</td>
+                  <td>“Alertar a soporte y mandar a SQS al mismo tiempo”.</td>
+                </tr>
+                <tr>
+                  <td>SQS</td>
+                  <td>Cola confiable para procesar después.</td>
+                  <td>mensajes en espera · desacoplar</td>
+                  <td>“Guardar pedidos para que un worker los procese en orden”.</td>
+                </tr>
+                <tr>
+                  <td>Step Functions</td>
+                  <td>Orquestación visual de pasos.</td>
+                  <td>workflow · estados · reintentos</td>
+                  <td>“Cobrar, verificar fraude, enviar email, actualizar inventario”.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Esta es la forma mental:
+          <br>
+          <strong>EventBridge</strong> detecta y enruta el evento →  
+          <strong>SNS</strong> avisa a todos los interesados →  
+          <strong>SQS</strong> guarda trabajo pendiente para procesarlo con calma →  
+          <strong>Step Functions</strong> coordina el proceso completo paso a paso.
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>

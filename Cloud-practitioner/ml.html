@@ -1,0 +1,282 @@
+<!-- machine-learning.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Machine Learning e IA</title>
+  <style>
+    :root {
+      --bg:#0b0f14; --surface:#151c25; --surface-2:#172131;
+      --accent:#3ba6f7; --accent2:#67e8f9; --accent3:#a78bfa;
+      --text:#e9eef6; --muted:#9db0c5;
+      --radius:18px; --shadow:0 12px 30px rgba(59,166,247,0.15);
+      --border:1px solid rgba(255,255,255,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box;}html,body{height:100%;margin:0;}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%,#102843 0%,transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%,#153b5b 0%,transparent 60%),
+        var(--bg);
+      color:var(--text);line-height:1.6;
+    }
+    header.site-header{position:sticky;top:0;z-index:50;background:rgba(23,33,49,0.75);backdrop-filter:saturate(1.2) blur(10px);border-bottom:var(--border);}
+    nav.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;}
+    .brand{display:flex;align-items:center;gap:12px;}
+    .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent)0%,var(--accent2)60%,var(--accent3)100%);box-shadow:0 6px 16px rgba(167,139,250,.35);object-fit:cover;}
+    .brand h2{font-size:18px;margin:0;letter-spacing:.3px;}
+    .menu a{text-decoration:none;font-weight:600;margin-left:12px;padding:8px 12px;border-radius:999px;color:var(--text);transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease;}
+    .menu a:hover{background:var(--surface);box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px);}
+    .hero{max-width:1100px;margin:28px auto 0;padding:24px 16px;display:grid;gap:18px;grid-template-columns:1fr;}
+    .hero-card{background:linear-gradient(180deg,#0e141b,#0b0f14);border:var(--border);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;}
+    .title{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px,3.5vw,38px);margin:0 0 6px;letter-spacing:.4px;}
+    .badge{font-size:12px;font-weight:700;letter-spacing:.6px;background:var(--accent);color:#071019;padding:6px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(59,166,247,.32);}
+    .lead{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,2.4vw,18px);}
+    .hero-image{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:400px;justify-self:center;}
+    main{padding:12px 16px 48px;}
+    .grid{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr;}
+    .card{background:var(--surface);border:var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+    .card h2{margin:0 0 6px;font-size:20px;}
+    .card p{margin:6px 0 12px;color:var(--muted);}
+    .csv-block{max-width:1100px;margin:28px auto;padding:16px;background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .csv-block h2{margin:0 0 12px;color:var(--accent2);text-align:center;font-size:clamp(18px,2vw,22px);}
+    .csv-wrap{overflow:auto;}
+    .csvlike{width:100%;min-width:700px;border-collapse:collapse;font-size:0.9rem;color:var(--text);background:linear-gradient(180deg,#0e141b,#0b0f14);}
+    .csvlike thead th{position:sticky;top:0;background:#111823;color:var(--accent);text-align:left;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;vertical-align:top;white-space:nowrap;}
+    .csvlike td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.06);vertical-align:top;}
+    .csvlike td:last-child,.csvlike th:last-child{border-right:none;}
+    .csvlike tbody tr:hover{background:rgba(59,166,247,.06);}
+    footer.site-footer{max-width:1100px;margin:28px auto 40px;padding:0 16px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
+    @media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;align-items:start;}.hero-image{width:100%;}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Principal">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h2>Study Cloud</h2>
+    </div>
+    <div class="menu" role="navigation">
+      <a href="../../index.html">inicio</a>
+      <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-card">
+    <h2 class="title" id="hero-titulo">
+      MACHINE LEARNING
+      
+    </h2>
+    <p class="lead">
+      Estos servicios te dan análisis de texto, visión computacional,
+      chatbots, reconocimiento de voz, traducción, y también la capacidad
+      de entrenar y desplegar tus propios modelos.
+    </p>
+    <p class="lead">
+      Algunos son “IA lista” y otros son “plataforma ML para construir tú mismo”.
+    </p>
+  </div>
+  <img src="./ml.png" alt="Servicios de IA, análisis de texto, imágenes y voz en AWS" class="hero-image" loading="lazy">
+</section>
+
+<main>
+  <div class="grid">
+
+    <article class="card">
+      <h2>1. Amazon Comprehend</h2>
+      <p>
+        Servicio de NLP (procesamiento de lenguaje natural). Analiza texto:
+        entiende significado, temas, sentimientos.
+      </p>
+      <ul>
+        <li>Analizar correos, tickets de soporte, reseñas.</li>
+        <li>Detectar sentimiento (positivo / negativo).</li>
+        <li>Extraer entidades clave (nombres, lugares, etc.).</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>2. Amazon Kendra</h2>
+      <p>
+        Motor de búsqueda con IA para contenido interno.
+        Lo usas para preguntar en lenguaje natural sobre tus documentos.
+      </p>
+      <ul>
+        <li>Busca en PDFs, wikis, bases internas.</li>
+        <li>Devuelve respuestas relevantes, no sólo links.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>3. Amazon Lex</h2>
+      <p>
+        Servicio para crear chatbots y asistentes virtuales
+        que entienden lenguaje natural.
+      </p>
+      <ul>
+        <li>Similar a la tecnología detrás de Alexa.</li>
+        <li>Sirve para soporte al cliente, formularios guiados, etc.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>4. Amazon Polly</h2>
+      <p>
+        Convierte texto en voz realista.
+      </p>
+      <ul>
+        <li>Lectura automática, narradores virtuales.</li>
+        <li>Soporte de múltiples idiomas y voces.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>5. Amazon Q</h2>
+      <p>
+        Asistente de IA generativa.
+        Te ayuda a interactuar con la nube con lenguaje natural.
+      </p>
+      <ul>
+        <li>Responder dudas técnicas.</li>
+        <li>Acelerar tareas en AWS.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>6. Amazon Rekognition</h2>
+      <p>
+        Análisis de imágenes y video con IA.
+      </p>
+      <ul>
+        <li>Detección de objetos, rostros, texto dentro de imágenes.</li>
+        <li>Moderación de contenido visual.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>7. Amazon SageMaker</h2>
+      <p>
+        Plataforma administrada para crear, entrenar y desplegar
+        modelos de machine learning.
+      </p>
+      <ul>
+        <li>Pipeline ML completo (dataset → entrenamiento → endpoint).</li>
+        <li>Enfoque más avanzado / personalizable.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>8. Amazon Textract</h2>
+      <p>
+        IA para extraer texto y datos estructurados de documentos escaneados o imágenes.
+      </p>
+      <ul>
+        <li>Lee facturas, formularios, carnets, PDFs escaneados.</li>
+        <li>Devuelve el texto como datos utilizables.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>9. Amazon Transcribe</h2>
+      <p>
+        Convierte audio en texto automáticamente.
+      </p>
+      <ul>
+        <li>Transcripción de llamadas, entrevistas, notas de voz.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>10. Amazon Translate</h2>
+      <p>
+        Traducción automática neural (NMT) entre idiomas.
+      </p>
+      <ul>
+        <li>Traducción rápida y bastante natural.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Resumen rápido tipo examen</h2>
+      <section class="csv-block" aria-labelledby="ml-mapa">
+        <h2 id="ml-mapa">Mapa mental: IA / ML en AWS</h2>
+        <div class="csv-wrap">
+          <table class="csvlike">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Rol</th>
+                <th>Úsalo para…</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Comprehend</td>
+                <td>NLP / entender texto</td>
+                <td>Sentimiento, entidades, temas.</td>
+              </tr>
+              <tr>
+                <td>Kendra</td>
+                <td>Búsqueda inteligente</td>
+                <td>Preguntar en lenguaje natural sobre tus documentos.</td>
+              </tr>
+              <tr>
+                <td>Lex</td>
+                <td>Chatbots</td>
+                <td>Asistentes virtuales tipo helpdesk.</td>
+              </tr>
+              <tr>
+                <td>Polly</td>
+                <td>Texto → Voz</td>
+                <td>Lectores automáticos, narración.</td>
+              </tr>
+              <tr>
+                <td>Q</td>
+                <td>IA generativa asistente</td>
+                <td>Interacción en lenguaje natural con la nube.</td>
+              </tr>
+              <tr>
+                <td>Rekognition</td>
+                <td>Visión</td>
+                <td>Analizar imágenes/video.</td>
+              </tr>
+              <tr>
+                <td>SageMaker</td>
+                <td>Plataforma ML completa</td>
+                <td>Entrenar y desplegar tus propios modelos.</td>
+              </tr>
+              <tr>
+                <td>Textract</td>
+                <td>OCR inteligente</td>
+                <td>Extraer texto estructurado de documentos escaneados.</td>
+              </tr>
+              <tr>
+                <td>Transcribe</td>
+                <td>Voz → Texto</td>
+                <td>Transcripción automática de audio.</td>
+              </tr>
+              <tr>
+                <td>Translate</td>
+                <td>Traducción automática</td>
+                <td>Pasar texto de un idioma a otro.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© 2025 Study Cloud</span>
+  <span>Hecho con ☁️ y mucha práctica</span>
+</footer>
+</body>
+</html>

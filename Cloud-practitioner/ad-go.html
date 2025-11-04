@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Administración y Gobernanza en AWS</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75);
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+    }
+    .brand h2 { margin: 0; font-size: 18px; }
+    .menu a {
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      transition: .2s;
+    }
+    .menu a:hover {
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title {
+      display: inline-flex; gap: 10px; align-items: center;
+      font-size: clamp(24px, 3.5vw, 38px);
+      margin: 0 0 6px;
+    }
+    .badge {
+      font-size: 12px; font-weight: 700; letter-spacing: .5px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .lead { margin: 8px 0 0; color: var(--muted); }
+    .hero-image {
+      width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 400px; object-fit: cover; justify-self: center;
+    }
+
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p { margin: 6px 0 12px; color: var(--muted); }
+    ul { color: var(--muted); margin-top: 0; }
+
+    .csv-block {
+      max-width: 1100px; margin: 28px auto; padding: 16px;
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .csv-block h2 {
+      margin: 0 0 12px; text-align: center;
+      color: var(--accent2); font-size: 18px;
+    }
+    .csv-wrap { overflow: auto; }
+    .csvlike {
+      width: 100%; border-collapse: collapse;
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      min-width: 820px;
+    }
+    .csvlike thead th {
+      position: sticky; top: 0; background: #111823;
+      color: var(--accent); text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+      white-space: nowrap;
+    }
+    .csvlike td {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.04);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .csvlike td:last-child, .csvlike th:last-child { border-right: none; }
+    .csvlike tbody tr:hover { background: rgba(59,166,247,.05); }
+
+    footer.site-footer {
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr .8fr; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h1 class="title" id="hero-titulo">
+        ADMINISTRACIÓN Y GOBERNANZA
+        
+      </h1>
+      <p class="lead">
+        Esta familia de servicios existe para que tu cuenta AWS no sea un caos:
+        te ayuda a controlar quién crea recursos, cómo se configuran, cuánto cuestan,
+        si cumplen las reglas de la empresa y si están bien monitoreados.
+      </p>
+      <p class="lead">
+        Piensa en esto como: <strong>operaciones diarias + gobierno + buenas prácticas + visibilidad</strong>.
+      </p>
+      <p class="lead">
+        Aquí están: Auto Scaling, CloudFormation, CloudTrail, CloudWatch, Compute Optimizer,
+        Config, Control Tower, Health, License Manager, Console, Organizations,
+        Service Catalog, Service Quotas, Systems Manager, Trusted Advisor y el Well-Architected Framework.
+      </p>
+    </div>
+    <img src="./ao.png" alt="Panel de monitoreo y gobierno de recursos en AWS" class="hero-image" loading="lazy">
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- Intro general -->
+      <article class="card">
+        <h2>¿Por qué existe “Administración y Gobernanza”?</h2>
+        <p>
+          Cuando tienes una sola cuenta con 2 recursos, todo es fácil.  
+          Pero en empresas hay muchas cuentas, muchos equipos y muchos servicios.
+        </p>
+        <ul>
+          <li><strong>Gobernanza:</strong> definir reglas y que se cumplan.</li>
+          <li><strong>Operación:</strong> monitorear, automatizar y reaccionar.</li>
+          <li><strong>Control de costos:</strong> no pagar por recursos ociosos.</li>
+          <li><strong>Auditoría:</strong> saber quién hizo qué y cuándo.</li>
+        </ul>
+        <p>
+          Estos servicios son los que más salen en exámenes tipo Cloud Practitioner porque
+          son los que “ordenan” todo lo demás.
+        </p>
+      </article>
+
+      <!-- 1 AWS Auto Scaling -->
+      <article class="card">
+        <h2>1. AWS Auto Scaling</h2>
+        <p>
+          Servicio que ajusta automáticamente la cantidad de recursos (por ejemplo instancias EC2)
+          para mantener rendimiento y costo adecuados.
+        </p>
+          <p>
+            Tipos de escalado:
+        <ul>
+          <li><strong>Escalado dinamico:</strong> Reacciona automaticamente a los cambios.</li>
+          <li><strong>Escalado predictivo:</strong> Usa ML para anticipar los cambios.</li>
+          <li><strong>Escalado manual: </strong> Defines manualmente el numero de instancias</li>
+        </ul>
+          </p>
+        <hr>
+        <ul>
+          <li><strong>Escalado horizontal:</strong> Agrega nuevas intancias Ec2.</li>
+          <li><strong>Escalado vertical:</strong> aumenta la capacidad de intancias Ec2.</li>
+          <li>Puede trabajar con diferentes servicios (no solo EC2).</li>
+        </ul>
+        <p>
+          Úsalo cuando: tu carga es variable y no quieres pagar de más.
+        </p>
+      </article>
+
+      <!-- 2 CloudFormation -->
+      <article class="card">
+        <h2>2. AWS CloudFormation</h2>
+        <p>
+          Permite crear, configurar y administrar recursos de AWS mediante código (plantillas YAML/JSON).
+        </p>
+        <ul>
+          <li><strong>Infraestructura como código (IaC):</strong> todo queda declarado.</li>
+          <li><strong>Repetible:</strong> puedes crear el mismo entorno en dev, test, prod.</li>
+          <li><strong>Versionable:</strong> puedes poner las plantillas en Git.</li>
+        </ul>
+        <p>
+          Si en el examen ves “crear recursos de forma automática y controlada” → CloudFormation.
+        </p>
+      </article>
+
+      <!-- 3 CloudTrail -->
+      <article class="card">
+        <h2>3. AWS CloudTrail</h2>
+        <p>
+          Servicio que registra y supervisa todas las acciones (API calls) que se hacen en tu cuenta de AWS.
+        </p>
+        <ul>
+          <li>Quién creó una instancia.</li>
+          <li>Quién borró un bucket.</li>
+          <li>Desde qué IP y en qué momento.</li>
+        </ul>
+        <p>
+          Es tu <strong>registro de auditoría</strong>. Si hay un incidente de seguridad, miras aquí.
+        </p>
+      </article>
+
+      <!-- 4 CloudWatch -->
+      <article class="card">
+        <h2>4. Amazon CloudWatch</h2>
+        <p>
+          Servicio para monitorear recursos y aplicaciones en tiempo real.
+        </p>
+        <ul>
+          <li>Recolecta <strong>métricas</strong> (CPU, memoria, tráfico, etc.).</li>
+          <li>Recolecta <strong>logs</strong> de aplicaciones.</li>
+          <li>Permite crear <strong>alarmas</strong> que disparan acciones (ej. una Lambda).</li>
+          <li>Dashboard central para ver el estado.</li>
+        </ul>
+        <p>
+          Si la pregunta dice “monitorear y reaccionar” → CloudWatch.
+        </p>
+      </article>
+
+      <!-- 5 Compute Optimizer -->
+      <article class="card">
+        <h2>5. AWS Compute Optimizer</h2>
+        <p>
+          Servicio de ML que analiza el uso de tus recursos y te recomienda
+          el tipo/tamaño más eficiente y económico.
+        </p>
+        <ul>
+          <li>Evita tener una instancia c5.4xlarge donde bastaba una c5.large.</li>
+          <li>Reduce costos sin afectar rendimiento.</li>
+        </ul>
+        <p>
+          Palabras clave: <strong>recomendaciones automáticas de tamaño</strong>.
+        </p>
+      </article>
+
+      <!-- 6 Config -->
+      <article class="card">
+        <h2>6. AWS Config</h2>
+        <p>
+          Servicio que supervisa, evalúa y registra continuamente la <strong>configuración</strong> de los recursos.
+        </p>
+        <ul>
+          <li>Te dice cómo estaba configurado un recurso en una fecha.</li>
+          <li>Te dice si cumple las políticas definidas (compliance).</li>
+          <li>Te dice quién cambió qué.</li>
+        </ul>
+        <p>
+          Úsalo cuando: “quiero saber si alguien abrió el bucket” o “quiero que todos los recursos tengan tags”.
+        </p>
+      </article>
+
+      <!-- 7 Control Tower -->
+      <article class="card">
+        <h2>7. AWS Control Tower</h2>
+        <p>
+          Servicio que facilita la creación, configuración y gobernanza de un <strong>entorno multi-cuenta</strong>
+          con buenas prácticas ya incluidas.
+        </p>
+        <ul>
+          <li>Te crea la landing zone.</li>
+          <li>Incluye guardrails (controles) para seguridad y cumplimiento.</li>
+          <li>Ideal cuando una empresa empieza en AWS con varias cuentas.</li>
+        </ul>
+      </article>
+
+      <!-- 8 Health -->
+      <article class="card">
+        <h2>8. AWS Health</h2>
+        <p>
+          Informa el estado operativo de los servicios de AWS que te afectan.
+        </p>
+        <ul>
+          <li>Incidentes en una región.</li>
+          <li>Mantenimientos programados.</li>
+          <li>Eventos que pueden impactar tus recursos.</li>
+        </ul>
+      </article>
+
+      <!-- 9 License Manager -->
+      <article class="card">
+        <h2>9. AWS License Manager</h2>
+        <p>
+          Servicio que permite administrar licencias de software dentro de AWS y on-premises.
+        </p>
+        <ul>
+          <li>Evitas usar más licencias de las permitidas.</li>
+          <li>Centralizas las políticas de licenciamiento.</li>
+        </ul>
+      </article>
+
+      <!-- 10 Console -->
+      <article class="card">
+        <h2>10. AWS Management Console</h2>
+        <p>
+          Interfaz web gráfica para acceder, configurar y administrar todos los servicios.
+        </p>
+        <p>
+          En examen suele salir como “acceso vía consola” vs “acceso vía CLI/SDK”.
+        </p>
+      </article>
+
+      <!-- 11 Organizations -->
+      <article class="card">
+        <h2>11. AWS Organizations</h2>
+        <p>
+          Servicio para agrupar, administrar y aplicar políticas a múltiples cuentas desde un solo lugar.
+        </p>
+        <ul>
+          <li>Separas cuentas por ambientes (dev, test, prod).</li>
+          <li>Aplicar SCPs (Service Control Policies) a todas las cuentas hijas.</li>
+          <li>Consolidar facturación.</li>
+        </ul>
+        <p>
+          Si la pregunta dice “administrar múltiples cuentas” → Organizations.
+        </p>
+      </article>
+
+      <!-- 12 Service Catalog -->
+      <article class="card">
+        <h2>12. AWS Service Catalog</h2>
+        <p>
+          Permite crear y distribuir catálogos de productos de TI aprobados dentro de la organización,
+          como si fuera una “tienda interna”.
+        </p>
+        <ul>
+          <li>Los usuarios solo pueden lanzar recursos que ya están aprobados.</li>
+          <li>Mantiene estándares, seguridad y costos.</li>
+        </ul>
+      </article>
+
+      <!-- 13 Service Quotas -->
+      <article class="card">
+        <h2>13. AWS Service Quotas</h2>
+        <p>
+          Servicio para ver, administrar y solicitar aumentos de los límites de los recursos.
+        </p>
+        <p>
+          Ejemplo: cuántas instancias puedes lanzar en una región, cuántas VPCs, etc.
+        </p>
+      </article>
+
+      <!-- 14 Systems Manager -->
+      <article class="card">
+        <h2>14. AWS Systems Manager (SSM)</h2>
+        <p>
+          Servicio que permite ver, controlar, automatizar y administrar recursos de AWS <strong>y también servidores on-prem</strong> desde un solo lugar.
+        </p>
+        <ul>
+          <li>Run Command: ejecutar comandos en instancias sin conectarte por SSH.</li>
+          <li>Patch Manager: aplicar parches en lotes.</li>
+          <li>Parameter Store: guardar parámetros y variables.</li>
+          <li>Inventario: ver qué hay en cada servidor.</li>
+        </ul>
+        <p>
+          Muy útil para operación diaria.
+        </p>
+      </article>
+
+      <!-- 15 Trusted Advisor -->
+      <article class="card">
+        <h2>15. AWS Trusted Advisor</h2>
+        <p>
+          Servicio que analiza tu cuenta y te da <strong>recomendaciones automáticas</strong> para mejorar:
+        </p>
+        <ul>
+          <li><strong>Cost optimization:</strong> recursos sin uso o sobredimensionados.</li>
+          <li><strong>Security:</strong> configuraciones inseguras.</li>
+          <li><strong>Performance:</strong> recursos mal dimensionados.</li>
+          <li><strong>Fault Tolerance:</strong> aumentar disponibilidad ante fallos.</li>
+          <li><strong>Service Limits:</strong> límites que estás por alcanzar.</li>
+        </ul>
+        <p>
+          Piensa: “un consejero que revisa tu cuenta y te dice qué mejorar”.
+        </p>
+      </article>
+
+      <!-- 16 Well-Architected -->
+      <article class="card">
+        <h2>16. AWS Well-Architected Framework</h2>
+        <p>
+          Conjunto de principios, buenas prácticas y preguntas para diseñar
+          arquitecturas seguras, eficientes, resilientes y rentables.
+        </p>
+        <p>Se basa en 6 pilares:</p>
+
+        <section class="csv-block" aria-labelledby="wa-pilares">
+          <h2 id="wa-pilares">6 Pilares Well-Architected</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Pilar</th>
+                  <th>Descripción</th>
+                  <th>Qué busca</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Security</td>
+                  <td>Protección de datos y sistemas.</td>
+                  <td>Control de acceso, trazabilidad, protección de datos.</td>
+                </tr>
+                <tr>
+                  <td>Excellence operativa</td>
+                  <td>Operar y monitorear sistemas eficientemente.</td>
+                  <td>Automatización, documentación, revisión continua.</td>
+                </tr>
+                <tr>
+                  <td>Cost Optimization</td>
+                  <td>Evitar gastos innecesarios.</td>
+                  <td>Usar lo que necesitas, cuando lo necesitas.</td>
+                </tr>
+                <tr>
+                  <td>Performance Efficiency</td>
+                  <td>Usar los recursos adecuados para la carga.</td>
+                  <td>Escalar, elegir storage/cómputo correcto.</td>
+                </tr>
+                <tr>
+                  <td>Reliability</td>
+                  <td>Disponibilidad y recuperación ante fallos.</td>
+                  <td>Redundancia, backups, tolerancia a fallos.</td>
+                </tr>
+                <tr>
+                  <td>Sustainability</td>
+                  <td>Minimizar impacto ambiental.</td>
+                  <td>Uso eficiente de energía, arquitectura consciente.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Resumen tipo examen -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="resumen-gov">
+          <h2 id="resumen-gov">Mapa mental: Administración y Gobernanza</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Frase para recordar</th>
+                  <th>Clave en exámenes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CloudTrail</td>
+                  <td>“Quién hizo qué y cuándo”</td>
+                  <td>auditoría</td>
+                </tr>
+                <tr>
+                  <td>CloudWatch</td>
+                  <td>“Monitoreo y alarmas”</td>
+                  <td>logs, métricas, dashboards</td>
+                </tr>
+                <tr>
+                  <td>Config</td>
+                  <td>“Cómo estaba configurado y si cumple”</td>
+                  <td>compliance</td>
+                </tr>
+                <tr>
+                  <td>Organizations</td>
+                  <td>“Muchas cuentas bajo control”</td>
+                  <td>políticas centralizadas</td>
+                </tr>
+                <tr>
+                  <td>Control Tower</td>
+                  <td>“Landing zone con buenas prácticas”</td>
+                  <td>multi-cuenta fácil</td>
+                </tr>
+                <tr>
+                  <td>Trusted Advisor</td>
+                  <td>“Recomendaciones automáticas”</td>
+                  <td>costos, seguridad, performance</td>
+                </tr>
+                <tr>
+                  <td>Service Catalog</td>
+                  <td>“Tienda interna de recursos aprobados”</td>
+                  <td>estandarización</td>
+                </tr>
+                <tr>
+                  <td>Systems Manager</td>
+                  <td>“Administra y automatiza servidores”</td>
+                  <td>operaciones diarias</td>
+                </tr>
+                <tr>
+                  <td>Service Quotas</td>
+                  <td>“Ver y pedir aumento de límites”</td>
+                  <td>capacidad</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Truco rápido: si la pregunta es “quiero ver quién hizo una acción” → CloudTrail.  
+          Si es “quiero monitorear y reaccionar” → CloudWatch.  
+          Si es “quiero ver si cumple la política” → AWS Config.  
+          Si es “tengo varias cuentas” → AWS Organizations / Control Tower.
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>

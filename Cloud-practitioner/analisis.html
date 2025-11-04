@@ -1,0 +1,725 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Cloud — Análisis y Datos</title>
+  <style>
+    /* =========================
+       🎨 Paleta oscura azulada
+       ========================= */
+    :root {
+      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
+      --surface: #151c25;      /* Secciones o tarjetas */
+      --surface-2: #172131;    /* Header o bloques destacados */
+      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
+      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
+      --accent3: #a78bfa;      /* Violeta sutil de contraste */
+      --accent4: #facc15;      /* Amarillo para resaltar */
+      --text: #e9eef6;         /* Texto principal */
+      --muted: #9db0c5;        /* Texto secundario */
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* =========================
+       Reset + base
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Accesibilidad enfoque teclado */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent2);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       Header (glass ligero)
+       ========================= */
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75); /* Fallback sólido */
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+      object-fit: cover;
+    }
+    .brand h2 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+
+    .menu a{
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      color: var(--text);
+      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .menu a:hover{
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title{
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 3.5vw, 38px); margin: 0 0 6px;
+      letter-spacing: .4px;
+    }
+    .badge{
+      font-size: 12px; font-weight: 700; letter-spacing: .6px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.32);
+    }
+    .lead{
+      margin: 10px 0 0; color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-image{
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover; max-height: 400px; justify-self: center;
+    }
+
+    /* =========================
+       Contenido principal
+       ========================= */
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p  { margin: 6px 0 12px; color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn{
+      appearance: none; border: none; cursor: pointer;
+      padding: 12px 16px; border-radius: 14px; font-weight: 700;
+      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #071019; box-shadow: 0 10px 22px rgba(40, 101, 199, 0.28);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border: var(--border);
+    }
+    .btn-ghost:hover{ box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+
+    /* =========================
+       Footer
+       ========================= */
+    footer.site-footer{
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      color: var(--muted); font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (min-width: 820px){
+      .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .hero-image { width: 100%; }
+    }
+
+    /* =========================
+       Bloques tipo CSV / tablas
+       ========================= */
+    .csv-block{ max-width: 900px; margin: 28px auto; padding: 16px; background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .csv-block h2{ margin: 0 0 12px; color: var(--accent2); text-align: center; font-size: clamp(18px, 2vw, 22px); }
+    .csv-wrap{ overflow:auto; }
+    .csvlike{ width: 100%; border-collapse: collapse; font-size: 0.95rem; color: var(--text); background: linear-gradient(180deg, #0e141b, #0b0f14); }
+    .csvlike thead th{ position: sticky; top: 0; background: #111823; color: var(--accent); text-align: left; font-weight: 700; letter-spacing: .2px; border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 12px; }
+    .csvlike td{ padding: 10px 12px; border-top: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    .csvlike td:last-child, .csvlike th:last-child{ border-right: none; }
+    .csvlike tbody tr:hover{ background: rgba(59,166,247,.06); }
+    .csvlike code{ background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; color: var(--accent3); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu" role="navigation" aria-label="Enlaces">
+        <a href="../../index.html">inicio</a>
+        <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h2 class="title" id="hero-titulo">
+        Analítica y Datos en AWS
+        
+      </h2>
+      <p class="lead">
+        Este conjunto de servicios existe para trabajar con datos: hacer consultas, procesar grandes volúmenes,
+        limpiar información, analizar en tiempo real y crear dashboards.
+      </p>
+      <p class="lead">
+        Piensa en esto como el “cerebro de datos” de AWS: desde datos crudos en S3 hasta dashboards bonitos
+        con métricas para negocio.
+      </p>
+      <p class="lead">
+        Muchos de estos servicios aparecen juntos en arquitecturas de análisis tipo “data lake + ETL + BI”.
+      </p>
+    </div>
+
+    <img
+      src="./analisis.png"
+      alt="Diagrama conceptual de flujo de datos y analítica en AWS"
+      class="hero-image"
+      loading="lazy"
+    >
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- 1. Athena -->
+      <article class="card">
+        <h2>1. Amazon Athena</h2>
+        <p>
+          Athena es un servicio de consulta interactiva que te deja hacer preguntas a tus datos usando SQL.
+          No necesitas crear servidores, ni clústeres.
+        </p>
+        <p>
+          Normalmente, consultas archivos que ya están almacenados en Amazon S3 (por ejemplo: logs, CSV, JSON, Parquet).
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Analizar logs y datos históricos sin cargarlos en una base de datos primero.</li>
+          <li>Hacer análisis puntual rápido con SQL.</li>
+          <li>Auditoría, reportes, seguridad, monitoreo de costos.</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="athena-resumen">
+          <h2 id="athena-resumen">Athena: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Descripción</th>
+                  <th>Idea importante</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Consulta con SQL</td>
+                  <td>Usa sintaxis tipo SQL estándar.</td>
+                  <td>Ideal si ya sabes SQL básico.</td>
+                </tr>
+                <tr>
+                  <td>Serverless</td>
+                  <td>No administras servidores ni clústeres.</td>
+                  <td>Pagas por consulta.</td>
+                </tr>
+                <tr>
+                  <td>Lee directo de S3</td>
+                  <td>No hace falta copiar datos primero.</td>
+                  <td>Funciona bien con formato columnar como Parquet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- 2. EMR -->
+      <article class="card">
+        <h2>2. Amazon EMR</h2>
+        <p>
+          EMR (Elastic MapReduce) es un servicio administrado para procesar y analizar grandes cantidades de datos
+          usando frameworks como Apache Spark, Hadoop, Hive, etc.
+        </p>
+        <p>
+          Corre sobre clústeres de EC2. Tú eliges el tamaño del clúster, cuánto poder de cómputo quieres y cuánto dura.
+        </p>
+
+        <h3>Temas importantes</h3>
+        <ul>
+          <li>No está en el free tier (te cobra las instancias EC2 y el almacenamiento).</li>
+          <li>Se usa para big data / análisis masivo / ETL pesado.</li>
+          <li>Escala horizontalmente (nodos de cómputo adicionales).</li>
+          <li>Puede leer y escribir datos en S3 (data lake).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="emr-resumen">
+          <h2 id="emr-resumen">EMR: mental model</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Parte</th>
+                  <th>Qué es</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cluster EMR</td>
+                  <td>Grupo de instancias EC2 trabajando juntas.</td>
+                  <td>10 nodos Spark procesando logs masivos.</td>
+                </tr>
+                <tr>
+                  <td>Jobs de análisis</td>
+                  <td>Tareas que limpian, transforman, agregan datos.</td>
+                  <td>Calcular métricas de uso diario de millones de usuarios.</td>
+                </tr>
+                <tr>
+                  <td>S3 como data lake</td>
+                  <td>Los resultados se guardan en buckets S3.</td>
+                  <td>Tablas históricas para BI / compliance.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- 3. QuickSight -->
+      <article class="card">
+        <h2>3. Amazon QuickSight</h2>
+        <p>
+          QuickSight es el servicio de <strong>BI (Business Intelligence)</strong> de AWS.
+          Te deja crear dashboards visuales, gráficos, paneles ejecutivos y descubrir patrones o tendencias.
+        </p>
+        <p>
+          Es serverless: tú no montas servidores para esto.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Tableros de ventas / KPI para gerencia.</li>
+          <li>Monitorear métricas de producto.</li>
+          <li>Dashboard interactivo para un equipo (sin tener que exportar Excel todos los días).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="quicksight-resumen">
+          <h2 id="quicksight-resumen">QuickSight: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo práctico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dashboards interactivos</td>
+                  <td>Gráficos en vivo, filtros, KPIs.</td>
+                  <td>Panel de ventas por región / día.</td>
+                </tr>
+                <tr>
+                  <td>Descubrimiento de patrones</td>
+                  <td>Identifica tendencias y anomalías.</td>
+                  <td>Detectar caída repentina en conversiones.</td>
+                </tr>
+                <tr>
+                  <td>Serverless</td>
+                  <td>No gestionas infraestructura.</td>
+                  <td>Enfocado 100% en análisis visual.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- 4. Redshift -->
+      <article class="card">
+        <h2>4. Amazon Redshift</h2>
+        <p>
+          Redshift es el <strong>data warehouse</strong> de AWS.
+          Está optimizado para ejecutar consultas analíticas muy pesadas sobre grandes volúmenes de datos,
+          usando SQL.
+        </p>
+        <p>
+          Se usa cuando necesitas análisis rápido para BI, reportes ejecutivos, agregaciones enormes,
+          histórico de varios terabytes o más.
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Consultas analíticas complejas (no transaccionales).</li>
+          <li>Unir datos de muchas fuentes en un solo almacén centralizado.</li>
+          <li>Responder preguntas tipo: “¿Qué pasó este trimestre y por qué?”</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="redshift-resumen">
+          <h2 id="redshift-resumen">Redshift vs otras opciones</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol</th>
+                  <th>Piensa en él como...</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Athena</td>
+                  <td>Consultas ad-hoc sobre datos en S3.</td>
+                  <td>“Quiero ver esto rápido con SQL, sin montar nada.”</td>
+                </tr>
+                <tr>
+                  <td>Redshift</td>
+                  <td>Data warehouse dedicado alto rendimiento.</td>
+                  <td>“Quiero BI serio y reporting empresarial optimizado.”</td>
+                </tr>
+                <tr>
+                  <td>EMR</td>
+                  <td>Procesamiento masivo distribuido (Spark/Hadoop).</td>
+                  <td>“Big data crudo, transformación pesada.”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- 5. AWS Glue -->
+      <article class="card">
+        <h2>5. AWS Glue</h2>
+        <p>
+          Glue es un servicio serverless de ETL (Extract, Transform, Load).
+          Su trabajo es: descubrir datos, limpiarlos, transformarlos y dejarlos listos para análisis.
+        </p>
+        <p>
+          En arquitecturas de datos, Glue muchas veces prepara los datos que después usarán Athena, Redshift o QuickSight.
+        </p>
+
+        <h3>Componentes de Glue</h3>
+        <section class="csv-block" aria-labelledby="glue-componentes">
+          <h2 id="glue-componentes">AWS Glue: componentes clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th>Qué hace</th>
+                  <th>Ejemplo / Por qué importa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Data Catalog</td>
+                  <td>
+                    Catálogo central de metadatos (tablas, esquemas).
+                  </td>
+                  <td>
+                    Saber qué columnas tiene tu dataset en S3.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Crawlers</td>
+                  <td>
+                    Escanean fuentes de datos, detectan estructura y actualizan el catálogo.
+                  </td>
+                  <td>
+                    Sube un CSV nuevo a S3 → el crawler detecta columnas automáticamente.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jobs</td>
+                  <td>
+                    Scripts ETL que transforman y mueven datos.
+                  </td>
+                  <td>
+                    Limpiar datos sucios y guardarlos en formato Parquet optimizado.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Triggers</td>
+                  <td>
+                    Automatizan la ejecución (por horario o evento).
+                  </td>
+                  <td>
+                    Ejecutar ETL cada medianoche sin hacerlo manualmente.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Glue Studio</td>
+                  <td>
+                    Interfaz visual para diseñar flujos ETL.
+                  </td>
+                  <td>
+                    Arrastrar y conectar pasos en vez de escribir todo a mano.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Glue DataBrew</td>
+                  <td>
+                    Limpieza y preparación de datos sin escribir código.
+                  </td>
+                  <td>
+                    Un analista de negocio puede preparar datos él mismo.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:  
+          <strong>Glue descubre, cataloga, limpia y transforma datos para que otros servicios los analicen fácil.</strong>
+        </p>
+      </article>
+
+      <!-- 6. Kinesis -->
+      <article class="card">
+        <h2>6. Amazon Kinesis</h2>
+        <p>
+          Kinesis es para capturar, procesar y analizar datos en <strong>tiempo real</strong>.
+          Ejemplos: clics de usuarios en una app, logs de servidores, sensores IoT, telemetría de videojuegos, video en vivo.
+        </p>
+
+        <section class="csv-block" aria-labelledby="kinesis-servicios">
+          <h2 id="kinesis-servicios">Familia Kinesis</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Para qué sirve</th>
+                  <th>Ejemplo en la vida real</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kinesis Data Streams</td>
+                  <td>
+                    Capturar y procesar flujos de datos en vivo con baja latencia.
+                  </td>
+                  <td>
+                    Registrar cada clic de usuario en una web para análisis inmediato.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Kinesis Data Firehose</td>
+                  <td>
+                    Toma datos en streaming y los entrega automáticamente a destinos como S3, Redshift, etc.
+                  </td>
+                  <td>
+                    Guardar logs en S3 sin tener que escribir código de ingesta.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Kinesis Data Analytics</td>
+                  <td>
+                    Analizar datos en vivo usando SQL.
+                  </td>
+                  <td>
+                    Detectar picos anormales de tráfico en tiempo real.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Kinesis Video Streams</td>
+                  <td>
+                    Ingesta y análisis de audio/video en tiempo real.
+                  </td>
+                  <td>
+                    Monitoreo de cámaras de seguridad o cámaras IoT en vivo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:  
+          <strong>Kinesis = streaming en vivo (datos llegando cada segundo) → procesar YA, no mañana.</strong>
+        </p>
+      </article>
+
+      <!-- 7. OpenSearch -->
+      <article class="card">
+        <h2>7. Amazon OpenSearch Service</h2>
+        <p>
+          OpenSearch es un servicio administrado para <strong>búsqueda, análisis y visualización en tiempo casi real</strong>.
+          Está basado en un proyecto de código abierto.
+        </p>
+        <p>
+          Se usa mucho para analizar logs de aplicaciones, monitorear errores y crear dashboards operativos
+          (por ejemplo: ver en vivo cuántos errores 500 está devolviendo tu API).
+        </p>
+
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Búsqueda rápida sobre texto / logs / documentos.</li>
+          <li>Observabilidad: métricas y logs centralizados de toda la infraestructura.</li>
+          <li>Dashboards de salud del sistema (latencia, errores, picos de tráfico).</li>
+        </ul>
+
+        <section class="csv-block" aria-labelledby="opensearch-clave">
+          <h2 id="opensearch-clave">OpenSearch: puntos clave</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Búsqueda full-text</td>
+                  <td>Encuentra texto dentro de millones de documentos rápido.</td>
+                  <td>Buscar “error payment gateway timeout” en logs.</td>
+                </tr>
+                <tr>
+                  <td>Visualización</td>
+                  <td>Dashboards tipo monitoreo en vivo.</td>
+                  <td>Panel de salud de microservicios.</td>
+                </tr>
+                <tr>
+                  <td>Tiempo real</td>
+                  <td>Ingesta continua de eventos y logs.</td>
+                  <td>Ver fallos de login mientras están ocurriendo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Resumen mental:  
+          <strong>OpenSearch = buscar y ver en vivo qué está pasando con tu sistema / tus logs / tus datos operativos.</strong>
+        </p>
+      </article>
+
+      <!-- mini repaso final -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="comparacion-final">
+          <h2 id="comparacion-final">Mapa mental general</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol principal</th>
+                  <th>Palabras clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Athena</td>
+                  <td>Consultas con SQL directo sobre datos en S3.</td>
+                  <td>Serverless · paga por consulta · análisis rápido</td>
+                </tr>
+                <tr>
+                  <td>EMR</td>
+                  <td>Procesamiento big data con clústeres (Spark/Hadoop).</td>
+                  <td>EC2 · gran escala · no free tier</td>
+                </tr>
+                <tr>
+                  <td>QuickSight</td>
+                  <td>Dashboards y BI para negocio.</td>
+                  <td>Visual · KPI · serverless</td>
+                </tr>
+                <tr>
+                  <td>Redshift</td>
+                  <td>Data warehouse analítico a gran escala.</td>
+                  <td>SQL · análisis pesado · reporting</td>
+                </tr>
+                <tr>
+                  <td>Glue</td>
+                  <td>ETL serverless y catálogo de datos.</td>
+                  <td>Crawlers · Data Catalog · Jobs ETL</td>
+                </tr>
+                <tr>
+                  <td>Kinesis</td>
+                  <td>Streaming y análisis en tiempo real.</td>
+                  <td>Data Streams · Firehose · Analytics · Video</td>
+                </tr>
+                <tr>
+                  <td>OpenSearch</td>
+                  <td>Búsqueda y observabilidad en vivo.</td>
+                  <td>Logs · dashboards · tiempo real</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p>
+          Forma fácil de recordarlo:
+          <br>
+          <strong>S3 guarda → Glue limpia → Athena/Redshift consultan → QuickSight muestra → Kinesis analiza en vivo → OpenSearch monitorea logs → EMR procesa a lo bruto.</strong>
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
+</body>
+</html>
