@@ -1,163 +1,478 @@
-<!-- migracion-transferencia.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Study Cloud — Migración y Transferencia</title>
+  <title>Study Cloud — Migración y Transferencia en AWS</title>
   <style>
     :root {
-      --bg:#0b0f14; --surface:#151c25; --accent:#3ba6f7; --accent2:#67e8f9; --accent3:#a78bfa;
-      --text:#e9eef6; --muted:#9db0c5;
-      --radius:18px; --shadow:0 12px 30px rgba(59,166,247,0.15);
-      --border:1px solid rgba(255,255,255,.06);
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
     }
-    *,*::before,*::after{box-sizing:border-box;}html,body{height:100%;margin:0;}
-    body{
-      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
       background:
-        radial-gradient(1200px 800px at 10% -10%,#102843 0%,transparent 60%),
-        radial-gradient(1000px 700px at 110% 10%,#153b5b 0%,transparent 60%),
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
         var(--bg);
-      color:var(--text);line-height:1.6;
+      color: var(--text);
+      line-height: 1.6;
     }
-    header.site-header{position:sticky;top:0;z-index:50;background:rgba(23,33,49,0.75);backdrop-filter:saturate(1.2) blur(10px);border-bottom:var(--border);}
-    nav.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;}
-    .brand{display:flex;align-items:center;gap:12px;}
-    .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent)0%,var(--accent2)60%,var(--accent3)100%);box-shadow:0 6px 16px rgba(167,139,250,.35);object-fit:cover;}
-    .brand h2{font-size:18px;margin:0;letter-spacing:.3px;}
-    .menu a{text-decoration:none;font-weight:600;margin-left:12px;padding:8px 12px;border-radius:999px;color:var(--text);transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease;}
-    .menu a:hover{background:var(--surface);box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px);}
-    .hero{max-width:1100px;margin:28px auto 0;padding:24px 16px;display:grid;gap:18px;grid-template-columns:1fr;}
-    .hero-card{background:linear-gradient(180deg,#0e141b,#0b0f14);border:var(--border);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;}
-    .title{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px,3.5vw,38px);margin:0 0 6px;letter-spacing:.4px;}
-    .badge{font-size:12px;font-weight:700;letter-spacing:.6px;background:var(--accent);color:#071019;padding:6px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(59,166,247,.32);}
-    .lead{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,2.4vw,18px);}
-    .hero-image{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:400px;justify-self:center;}
-    main{padding:12px 16px 48px;}
-    .grid{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr;}
-    .card{background:var(--surface);border:var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
-    .card h2{margin:0 0 6px;font-size:20px;}
-    .card p{margin:6px 0 12px;color:var(--muted);}
-    .csv-block{max-width:1100px;margin:28px auto;padding:16px;background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
-    .csv-block h2{margin:0 0 12px;color:var(--accent2);text-align:center;font-size:clamp(18px,2vw,22px);}
-    .csv-wrap{overflow:auto;}
-    .csvlike{width:100%;min-width:700px;border-collapse:collapse;font-size:0.9rem;color:var(--text);background:linear-gradient(180deg,#0e141b,#0b0f14);}
-    .csvlike thead th{position:sticky;top:0;background:#111823;color:var(--accent);text-align:left;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;vertical-align:top;white-space:nowrap;}
-    .csvlike td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.06);vertical-align:top;}
-    .csvlike td:last-child,.csvlike th:last-child{border-right:none;}
-    .csvlike tbody tr:hover{background:rgba(59,166,247,.06);}
-    footer.site-footer{max-width:1100px;margin:28px auto 40px;padding:0 16px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
-    @media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;align-items:start;}.hero-image{width:100%;}}
+    a { color: inherit; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75);
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+    }
+    .brand h2 { margin: 0; font-size: 18px; }
+    .menu a {
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      transition: .2s;
+    }
+    .menu a:hover {
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title {
+      display: inline-flex; gap: 10px; align-items: center;
+      font-size: clamp(24px, 3.5vw, 38px);
+      margin: 0 0 6px;
+    }
+    .badge {
+      font-size: 12px; font-weight: 700; letter-spacing: .5px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .lead { margin: 8px 0 0; color: var(--muted); }
+    .hero-image {
+      width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 400px; object-fit: cover; justify-self: center;
+    }
+
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p { margin: 6px 0 12px; color: var(--muted); }
+    ul { color: var(--muted); margin-top: 0; }
+
+    .csv-block {
+      max-width: 1100px; margin: 28px auto; padding: 16px;
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .csv-block h2 {
+      margin: 0 0 12px; text-align: center;
+      color: var(--accent2); font-size: 18px;
+    }
+    .csv-wrap { overflow: auto; }
+    .csvlike {
+      width: 100%; border-collapse: collapse;
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      min-width: 820px;
+    }
+    .csvlike thead th {
+      position: sticky; top: 0; background: #111823;
+      color: var(--accent); text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+      white-space: nowrap;
+    }
+    .csvlike td {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.04);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .csvlike td:last-child, .csvlike th:last-child { border-right: none; }
+    .csvlike tbody tr:hover { background: rgba(59,166,247,.05); }
+
+    footer.site-footer {
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr .8fr; align-items: start; }
+    }
   </style>
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav" aria-label="Principal">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"></span>
-      <h2>Study Cloud</h2>
-    </div>
-    <div class="menu" role="navigation">
-      <a href="../../index.html">inicio</a>
-      <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
-    </div>
-  </nav>
-</header>
 
-<section class="hero" aria-labelledby="hero-titulo">
-  <div class="hero-card">
-    <h2 class="title" id="hero-titulo">
-      MIGRACIÓN Y TRANSFERENCIA
-      <span class="badge">Lift & Shift · Datos · Planeación</span>
-    </h2>
-    <p class="lead">
-      Estos servicios existen para mover lo que ya tienes on-premises
-      (servidores físicos, VMs, bases de datos, datos masivos)
-      hacia AWS con el menor dolor posible.
-    </p>
-  </div>
-  <img src="./1.png" alt="Migración de infraestructura y datos a AWS" class="hero-image" loading="lazy">
-</section>
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu">
+        <a href="../index.html">inicio</a>
+        <a href="../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
 
-<main>
-  <div class="grid">
-
-    <article class="card">
-      <h2>Servicios de migración</h2>
-      <ul>
-        <li><strong>AWS Application Discovery Service:</strong> Descubre automáticamente información sobre tus servidores locales para planificar la migración correctamente.</li>
-        <li><strong>AWS Application Migration Service:</strong> Servicio principal de “lift and shift”, mueve servidores físicos/virtuales a EC2 casi tal cual, sin reinstalar aplicaciones.</li>
-        <li><strong>AWS Database Migration Service (DMS):</strong> Migra bases de datos con mínimo downtime hacia RDS, Aurora, Redshift, EC2 o S3.</li>
-        <li><strong>Migrator Evaluator:</strong> Herramienta gratuita que analiza tu infraestructura actual y crea un plan de migración realista (costos incluidos).</li>
-        <li><strong>AWS Migration Hub:</strong> Dashboard centralizado para ver el progreso y estado de todas las migraciones.</li>
-        <li><strong>Herramienta de Conversión de Esquemas (SCT):</strong> Convierte esquemas de DB y objetos cuando migras entre motores distintos.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>AWS Snow Family</h2>
-      <p>
-        Dispositivos físicos que AWS te envía para mover datos cuando la red no alcanza.
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h1 class="title" id="hero-titulo">
+        MIGRACIÓN Y TRANSFERENCIA
+        
+      </h1>
+      <p class="lead">
+        Esta familia de servicios te ayuda a planificar, ejecutar y monitorear la migración de aplicaciones,
+        bases de datos y grandes volúmenes de datos desde tu centro de datos (on-premises) hacia AWS.
       </p>
-      <ul>
-        <li><strong>AWS Snowcone:</strong> ~8TB. Transferencias pequeñas o IoT en campo.</li>
-        <li><strong>AWS Snowball Edge:</strong> ~80TB+. Migraciones medianas o computación local en sitios remotos.</li>
-        <li><strong>AWS Snowmobile:</strong> Hasta 100PB. Migraciones masivas de centros de datos enteros.</li>
-      </ul>
-    </article>
+      <p class="lead">
+        Incluye herramientas para descubrir qué tienes, moverlo casi tal cual (lift & shift),
+        convertir esquemas de bases de datos, seguir el progreso y hasta enviar datos en camiones físicos.
+      </p>
+      <p class="lead">
+        Veremos: Application Discovery Service, Application Migration Service, Database Migration Service,
+        Migration Evaluator, Migration Hub, Schema Conversion Tool y la familia AWS Snow.
+      </p>
+    </div>
+    <img src="m.png" alt="Migración de datos y servidores hacia AWS" class="hero-image" loading="lazy">
+  </section>
 
-    <article class="card">
-      <h2>Resumen rápido tipo examen</h2>
-      <section class="csv-block" aria-labelledby="mig-mapa">
-        <h2 id="mig-mapa">Mapa mental: Migración y Transferencia</h2>
-        <div class="csv-wrap">
-          <table class="csvlike">
-            <thead>
-              <tr>
-                <th>Servicio</th>
-                <th>Función</th>
-                <th>Piensa en…</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Application Migration Service</td>
-                <td>Lift & Shift servidores</td>
-                <td>Mover VMs físicas a EC2 rápido</td>
-              </tr>
-              <tr>
-                <td>DMS</td>
-                <td>Migrar bases de datos</td>
-                <td>DB a RDS/Aurora con poco downtime</td>
-              </tr>
-              <tr>
-                <td>Migration Hub</td>
-                <td>Vista central</td>
-                <td>“Tablero de migraciones”</td>
-              </tr>
-              <tr>
-                <td>Snow Family</td>
-                <td>Traslado físico de datos</td>
-                <td>Snowcone / Snowball / Snowmobile</td>
-              </tr>
-              <tr>
-                <td>SCT</td>
-                <td>Conversión de esquemas</td>
-                <td>Oracle → Aurora, etc.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </article>
+  <main>
+    <div class="grid">
 
-  </div>
-</main>
+      <!-- Intro general -->
+      <article class="card">
+        <h2>¿Por qué migrar a AWS?</h2>
+        <p>
+          Las empresas migran para reducir costos, modernizar apps, salir del datacenter propio o lograr más disponibilidad.
+          Pero migrar no es solo “copiar” cosas: hay que descubrir, planificar, mover, convertir y monitorear.
+        </p>
+        <ul>
+          <li><strong>Descubrir:</strong> qué servidores, qué apps, qué dependencias.</li>
+          <li><strong>Migrar:</strong> mover servidores completos o solo datos.</li>
+          <li><strong>Optimizar:</strong> una vez en AWS, mejorar costos y resiliencia.</li>
+        </ul>
+        <p>
+          AWS tiene servicios específicos para cada paso de ese viaje.
+        </p>
+      </article>
 
-<footer class="site-footer">
-  <span>© 2025 Study Cloud</span>
-  <span>Hecho con ☁️ y mucha práctica</span>
-</footer>
+      <!-- 1 Application Discovery Service -->
+      <article class="card">
+        <h2>1. AWS Application Discovery Service</h2>
+        <p>
+          Es la herramienta para el <strong>inicio</strong> de la migración. Te ayuda a analizar y planificar
+          la migración desde tu entorno local hacia la nube.
+        </p>
+        <ul>
+          <li>Descubre automáticamente servidores, aplicaciones y dependencias.</li>
+          <li>Recolecta datos de uso (CPU, memoria, red).</li>
+          <li>Te da información para estimar costos en AWS.</li>
+        </ul>
+        <p>
+          Ideal cuando la empresa no tiene un inventario claro de lo que tiene on-prem.
+        </p>
+      </article>
+
+      <!-- 2 Application Migration Service -->
+      <article class="card">
+        <h2>2. AWS Application Migration Service (MGN)</h2>
+        <p>
+          Es el servicio principal de migración “lift and shift” (rehost).  
+          Su función es mover <strong>servidores físicos, virtuales o en otra nube</strong>
+          directamente a instancias EC2, sin reinstalar o rediseñar la aplicación.
+        </p>
+        <ul>
+          <li>Replica datos de forma continua hacia AWS.</li>
+          <li>Minimiza el downtime (interrupción).</li>
+          <li>Permite pruebas antes del corte final.</li>
+        </ul>
+        <p>
+          Si en el examen dice “migrar servidores tal cual” → Application Migration Service.
+        </p>
+      </article>
+
+      <!-- 3 Database Migration Service -->
+      <article class="card">
+        <h2>3. AWS Database Migration Service (DMS)</h2>
+        <p>
+          Servicio para migrar bases de datos de forma segura, rápida y con mínimo tiempo de inactividad hacia:
+          RDS, Aurora, Redshift, EC2 o S3.
+        </p>
+        <ul>
+          <li>Soporta migraciones <strong>homogéneas</strong> (MySQL → MySQL) y <strong>heterogéneas</strong> (Oracle → Aurora).</li>
+          <li>Puede hacer replicación continua.</li>
+          <li>Se usa mucho con la herramienta de conversión de esquemas.</li>
+        </ul>
+        <p>
+          Cuando la app no puede estar caída mucho tiempo, DMS ayuda con la replicación.
+        </p>
+      </article>
+
+      <!-- 4 Migration Evaluator -->
+      <article class="card">
+        <h2>4. Migration Evaluator</h2>
+        <p>
+          Herramienta gratuita que analiza tu infraestructura local y te crea un
+          <strong>plan de migración basado en datos reales y costos</strong>.
+        </p>
+        <ul>
+          <li>Recolecta info de tu datacenter actual.</li>
+          <li>Te muestra cuánto te costaría en AWS.</li>
+          <li>Ayuda a justificar la migración.</li>
+        </ul>
+      </article>
+
+      <!-- 5 Migration Hub -->
+      <article class="card">
+        <h2>5. AWS Migration Hub</h2>
+        <p>
+          Es un <strong>dashboard central</strong> para supervisar, organizar y administrar las migraciones hacia AWS.
+        </p>
+        <ul>
+          <li>Te muestra el estado de cada aplicación o servidor que estás migrando.</li>
+          <li>Se integra con MGN, DMS y otras herramientas.</li>
+          <li>Es útil cuando migras muchas cosas al mismo tiempo.</li>
+        </ul>
+      </article>
+
+      <!-- 6 Schema Conversion Tool -->
+      <article class="card">
+        <h2>6. Herramienta de Conversión de Esquemas (AWS SCT)</h2>
+        <p>
+          Cuando migras <strong>entre motores de base de datos diferentes</strong> (por ejemplo de Oracle a Aurora),
+          el esquema (tablas, vistas, procedimientos) no siempre es compatible.
+        </p>
+        <p>
+          AWS SCT convierte ese esquema y esos objetos de base de datos para que funcionen en el motor destino.
+        </p>
+        <ul>
+          <li>Reduce trabajo manual.</li>
+          <li>Se usa junto con DMS.</li>
+        </ul>
+      </article>
+
+      <!-- 7 Snow Family -->
+      <article class="card">
+        <h2>7. AWS Snow Family</h2>
+        <p>
+          Son dispositivos físicos de AWS que te envían para que cargues datos localmente y luego
+          AWS los sube a la nube.  
+          Útil cuando: la conexión a internet es lenta o inexistente, o cuando migras varios TB/PB.
+        </p>
+        <p>Hay 3 principales:</p>
+        <ul>
+          <li><strong>AWS Snowcone:</strong> hasta ~8 TB, portátil, ideal para IoT o sitios remotos.</li>
+          <li><strong>AWS Snowball Edge:</strong> ~80 TB o más, migraciones medianas o computación local.</li>
+          <li><strong>AWS Snowmobile:</strong> hasta 100 PB, migraciones masivas de centros de datos completos.</li>
+        </ul>
+        <p>
+          Si en el examen dice “internet no es opción” o “migración masiva” → Snow Family.
+        </p>
+      </article>
+
+      <!-- Tabla comparativa -->
+      <article class="card">
+        <h2>Comparación rápida de servicios de migración</h2>
+        <section class="csv-block" aria-labelledby="comparativa-migracion">
+          <h2 id="comparativa-migracion">Mapa rápido</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Para qué es</th>
+                  <th>Palabras clave</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Application Discovery Service</td>
+                  <td>Descubrir qué tienes on-prem</td>
+                  <td>inventario · dependencias</td>
+                  <td>No sabes cuántos servidores tienes</td>
+                </tr>
+                <tr>
+                  <td>Application Migration Service (MGN)</td>
+                  <td>Migrar servidores tal cual</td>
+                  <td>lift & shift · rehost</td>
+                  <td>Mover un server Windows 2012 a EC2</td>
+                </tr>
+                <tr>
+                  <td>Database Migration Service</td>
+                  <td>Migrar bases de datos con poco downtime</td>
+                  <td>réplica · homogénea/heterogénea</td>
+                  <td>De SQL Server on-prem a Aurora</td>
+                </tr>
+                <tr>
+                  <td>Migration Evaluator</td>
+                  <td>Estimar costo y plan</td>
+                  <td>evaluación · sizing</td>
+                  <td>Quiero saber cuánto me costará AWS</td>
+                </tr>
+                <tr>
+                  <td>Migration Hub</td>
+                  <td>Ver todo en un panel</td>
+                  <td>dashboard · progreso</td>
+                  <td>40 apps migrando al mismo tiempo</td>
+                </tr>
+                <tr>
+                  <td>Schema Conversion Tool</td>
+                  <td>Convertir esquema entre motores</td>
+                  <td>Oracle → Aurora</td>
+                  <td>Migración heterogénea</td>
+                </tr>
+                <tr>
+                  <td>AWS Snow Family</td>
+                  <td>Enviar datos físicamente</td>
+                  <td>baja conectividad · muchos TB/PB</td>
+                  <td>Subir 50 TB desde una planta remota</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Flujo de migración típico -->
+      <article class="card">
+        <h2>Flujo típico de migración en AWS</h2>
+        <p>
+          Un proyecto real suele verse así:
+        </p>
+        <ol>
+          <li><strong>Descubrir</strong> con Application Discovery Service.</li>
+          <li><strong>Evaluar costos</strong> con Migration Evaluator.</li>
+          <li><strong>Diseñar la estrategia</strong> (lift & shift, refactor, replatform).</li>
+          <li><strong>Migrar servidores</strong> con Application Migration Service.</li>
+          <li><strong>Migrar bases de datos</strong> con DMS + Schema Conversion Tool.</li>
+          <li><strong>Seguir el progreso</strong> con Migration Hub.</li>
+          <li><strong>Para datos enormes</strong>, usar Snow Family.</li>
+        </ol>
+      </article>
+
+      <!-- Casos de uso -->
+      <article class="card">
+        <h2>Casos de uso comunes</h2>
+        <ul>
+          <li><strong>Migración rápida por fin de contrato de datacenter:</strong> MGN + DMS.</li>
+          <li><strong>Modernización de base de datos:</strong> DMS + SCT para pasar a Aurora.</li>
+          <li><strong>Fábricas o minas sin internet estable:</strong> Snowball / Snowcone.</li>
+          <li><strong>Proyecto grande con muchas apps:</strong> Migration Hub para visibilidad.</li>
+        </ul>
+      </article>
+
+      <!-- Resumen tipo examen -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="resumen-migracion">
+          <h2 id="resumen-migracion">Frases para memorizar</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Frase</th>
+                  <th>Cuando lo elijo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Application Discovery Service</td>
+                  <td>“No sé qué tengo, descúbrelo.”</td>
+                  <td>Fase de descubrimiento</td>
+                </tr>
+                <tr>
+                  <td>Application Migration Service</td>
+                  <td>“Levanta y muévelo tal cual.”</td>
+                  <td>Lift & shift</td>
+                </tr>
+                <tr>
+                  <td>Database Migration Service</td>
+                  <td>“Migra la BD con poco downtime.”</td>
+                  <td>Apps sensibles</td>
+                </tr>
+                <tr>
+                  <td>Schema Conversion Tool</td>
+                  <td>“Convierte Oracle a Aurora.”</td>
+                  <td>Motores distintos</td>
+                </tr>
+                <tr>
+                  <td>Migration Hub</td>
+                  <td>“Quiero ver todo en un solo panel.”</td>
+                  <td>Múltiples migraciones</td>
+                </tr>
+                <tr>
+                  <td>Snow Family</td>
+                  <td>“Internet no me alcanza.”</td>
+                  <td>Muchos TB/PB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Atajo mental:
+          si la pregunta dice “migrar datos con mínimo downtime” → <strong>DMS</strong>.  
+          Si dice “migrar servidores sin cambiar nada” → <strong>Application Migration Service</strong>.  
+          Si dice “conexion lenta” o “PB de datos” → <strong>Snow Family</strong>.
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
+
 </body>
 </html>

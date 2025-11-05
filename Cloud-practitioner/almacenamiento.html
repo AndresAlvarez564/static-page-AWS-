@@ -1,243 +1,541 @@
-<!-- almacenamiento.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Study Cloud — Almacenamiento</title>
+  <title>Study Cloud — Almacenamiento en AWS</title>
   <style>
     :root {
-      --bg:#0b0f14; --surface:#151c25; --accent:#3ba6f7; --accent2:#67e8f9; --accent3:#a78bfa;
-      --text:#e9eef6; --muted:#9db0c5;
-      --radius:18px; --shadow:0 12px 30px rgba(59,166,247,0.15);
-      --border:1px solid rgba(255,255,255,.06);
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
     }
-    *,*::before,*::after{box-sizing:border-box;}html,body{height:100%;margin:0;}
-    body{
-      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
       background:
-        radial-gradient(1200px 800px at 10% -10%,#102843 0%,transparent 60%),
-        radial-gradient(1000px 700px at 110% 10%,#153b5b 0%,transparent 60%),
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
         var(--bg);
-      color:var(--text);line-height:1.6;
+      color: var(--text);
+      line-height: 1.6;
     }
-    header.site-header{position:sticky;top:0;z-index:50;background:rgba(23,33,49,0.75);backdrop-filter:saturate(1.2) blur(10px);border-bottom:var(--border);}
-    nav.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;}
-    .brand{display:flex;align-items:center;gap:12px;}
-    .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent)0%,var(--accent2)60%,var(--accent3)100%);box-shadow:0 6px 16px rgba(167,139,250,.35);object-fit:cover;}
-    .brand h2{font-size:18px;margin:0;letter-spacing:.3px;}
-    .menu a{text-decoration:none;font-weight:600;margin-left:12px;padding:8px 12px;border-radius:999px;color:var(--text);transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease;}
-    .menu a:hover{background:var(--surface);box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px);}
-    .hero{max-width:1100px;margin:28px auto 0;padding:24px 16px;display:grid;gap:18px;grid-template-columns:1fr;}
-    .hero-card{background:linear-gradient(180deg,#0e141b,#0b0f14);border:var(--border);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;}
-    .title{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px,3.5vw,38px);margin:0 0 6px;letter-spacing:.4px;}
-    .badge{font-size:12px;font-weight:700;letter-spacing:.6px;background:var(--accent);color:#071019;padding:6px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(59,166,247,.32);}
-    .lead{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,2.4vw,18px);}
-    .hero-image{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:400px;justify-self:center;}
-    main{padding:12px 16px 48px;}
-    .grid{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr;}
-    .card{background:var(--surface);border:var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
-    .card h2{margin:0 0 6px;font-size:20px;}
-    .card p{margin:6px 0 12px;color:var(--muted);}
-    .csv-block{max-width:1100px;margin:28px auto;padding:16px;background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
-    .csv-block h2{margin:0 0 12px;color:var(--accent2);text-align:center;font-size:clamp(18px,2vw,22px);}
-    .csv-wrap{overflow:auto;}
-    .csvlike{width:100%;min-width:700px;border-collapse:collapse;font-size:0.9rem;color:var(--text);background:linear-gradient(180deg,#0e141b,#0b0f14);}
-    .csvlike thead th{position:sticky;top:0;background:#111823;color:var(--accent);text-align:left;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;vertical-align:top;white-space:nowrap;}
-    .csvlike td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.06);vertical-align:top;}
-    .csvlike td:last-child,.csvlike th:last-child{border-right:none;}
-    .csvlike tbody tr:hover{background:rgba(59,166,247,.06);}
-    footer.site-footer{max-width:1100px;margin:28px auto 40px;padding:0 16px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
-    @media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;align-items:start;}.hero-image{width:100%;}}
+    a { color: inherit; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75);
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+    }
+    .brand h2 { margin: 0; font-size: 18px; }
+    .menu a {
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      transition: .2s;
+    }
+    .menu a:hover {
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title {
+      display: inline-flex; gap: 10px; align-items: center;
+      font-size: clamp(24px, 3.5vw, 38px);
+      margin: 0 0 6px;
+    }
+    .badge {
+      font-size: 12px; font-weight: 700; letter-spacing: .5px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .lead { margin: 8px 0 0; color: var(--muted); }
+    .hero-image {
+      width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 400px; object-fit: cover; justify-self: center;
+    }
+
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p { margin: 6px 0 12px; color: var(--muted); }
+    ul { color: var(--muted); margin-top: 0; }
+
+    .csv-block {
+      max-width: 1100px; margin: 28px auto; padding: 16px;
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .csv-block h2 {
+      margin: 0 0 12px; text-align: center;
+      color: var(--accent2); font-size: 18px;
+    }
+    .csv-wrap { overflow: auto; }
+    .csvlike {
+      width: 100%; border-collapse: collapse;
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      min-width: 820px;
+    }
+    .csvlike thead th {
+      position: sticky; top: 0; background: #111823;
+      color: var(--accent); text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+      white-space: nowrap;
+    }
+    .csvlike td {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.04);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .csvlike td:last-child, .csvlike th:last-child { border-right: none; }
+    .csvlike tbody tr:hover { background: rgba(59,166,247,.05); }
+
+    footer.site-footer {
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr .8fr; align-items: start; }
+    }
   </style>
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav" aria-label="Principal">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"></span>
-      <h2>Study Cloud</h2>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu">
+        <a href="../index.html">inicio</a>
+        <a href="../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h1 class="title" id="hero-titulo">
+        ALMACENAMIENTO EN AWS
+      </h1>
+      <p class="lead">
+        AWS tiene varios tipos de almacenamiento porque no todos los datos se usan igual:
+        algunos son críticos y de alto rendimiento (EBS), otros compartidos (EFS), otros son objetos masivos (S3),
+        otros son archivos para apps específicas (FSx) y otros son solo para respaldos y archivo (Glacier).
+      </p>
+      <p class="lead">
+        Aquí vemos: AWS Backup, EBS, EFS, Elastic Disaster Recovery, FSx, S3 con sus clases,
+        Glacier y Storage Gateway.
+      </p>
     </div>
-    <div class="menu" role="navigation">
-      <a href="../../index.html">inicio</a>
-      <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+    <img src="al.png" alt="Diferentes tipos de almacenamiento en AWS" class="hero-image" loading="lazy">
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- Intro -->
+      <article class="card">
+        <h2>¿Cómo pensar el almacenamiento en AWS?</h2>
+        <p>
+          La clave es elegir el tipo correcto según el caso:
+        </p>
+        <ul>
+          <li><strong>Bloques (EBS):</strong> discos para EC2.</li>
+          <li><strong>Archivos (EFS/FSx):</strong> muchos servidores acceden al mismo sistema de archivos.</li>
+          <li><strong>Objetos (S3):</strong> almacenamiento masivo, económico y muy duradero.</li>
+          <li><strong>Archivo frío (Glacier):</strong> muy barato, pero se recupera más lento.</li>
+          <li><strong>Híbrido (Storage Gateway):</strong> mezcla on-prem con S3.</li>
+        </ul>
+      </article>
+
+      <!-- 1 AWS Backup -->
+      <article class="card">
+        <h2>1. AWS Backup</h2>
+        <p>
+          Servicio que permite <strong>automatizar y centralizar respaldos</strong> de múltiples servicios de AWS.
+        </p>
+        <ul>
+          <li>Crea políticas o planes de respaldo.</li>
+          <li>Aplica a EBS, RDS, EFS y más.</li>
+          <li>Te ayuda con cumplimiento porque todo queda registrado.</li>
+        </ul>
+        <p>
+          Útil cuando quieres que los backups no dependan de scripts manuales.
+        </p>
+      </article>
+
+      <!-- 2 EBS -->
+      <article class="card">
+        <h2>2. Amazon EBS (Elastic Block Store)</h2>
+        <p>
+          Almacenamiento en <strong>bloques</strong> para instancias EC2.
+          Es como el disco duro de tu servidor en la nube.
+        </p>
+        <p>
+          Los datos permanecen incluso si la instancia se detiene o reinicia.
+        </p>
+        <h3>Tipos de volúmenes EBS</h3>
+        <section class="csv-block" aria-labelledby="ebs-tipos">
+          <h2 id="ebs-tipos">Clases de EBS</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Descripción</th>
+                  <th>Uso ideal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>gp3 (General Purpose SSD)</td>
+                  <td>Balance entre rendimiento y costo</td>
+                  <td>Instancias generales, apps web</td>
+                </tr>
+                <tr>
+                  <td>io2 (Provisioned IOPS SSD)</td>
+                  <td>Muy alto rendimiento y baja latencia</td>
+                  <td>Bases de datos críticas</td>
+                </tr>
+                <tr>
+                  <td>st1 (Throughput Optimized HDD)</td>
+                  <td>Para datos secuenciales y grandes</td>
+                  <td>Big data, logs</td>
+                </tr>
+                <tr>
+                  <td>sc1 (Cold HDD)</td>
+                  <td>Más barato, menos rendimiento</td>
+                  <td>Datos a los que se accede poco</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Si la pregunta dice “disco para EC2” → EBS.
+        </p>
+      </article>
+
+      <!-- 3 EFS -->
+      <article class="card">
+        <h2>3. Amazon EFS (Elastic File System)</h2>
+        <p>
+          Proporciona almacenamiento de <strong>archivos compartido</strong> que puede ser accedido simultáneamente
+          por múltiples instancias EC2. Escala automáticamente y es multi-AZ.
+        </p>
+        <h3>Clases de EFS</h3>
+        <ul>
+          <li><strong>EFS Standard:</strong> datos accedidos frecuentemente.</li>
+          <li><strong>EFS Standard-IA:</strong> datos poco accedidos, más barato.</li>
+          <li><strong>EFS One Zone:</strong> almacena en una sola AZ, más barato, menos redundante.</li>
+        </ul>
+        <p>
+          Úsalo cuando varias instancias necesitan el mismo sistema de archivos.
+        </p>
+      </article>
+
+      <!-- 4 Elastic Disaster Recovery -->
+      <article class="card">
+        <h2>4. AWS Elastic Disaster Recovery</h2>
+        <p>
+          Servicio que permite <strong>recuperar rápidamente aplicaciones y sistemas</strong> después de una interrupción o desastre,
+          replicando de forma continua datos y configuraciones hacia AWS.
+        </p>
+        <p>
+          Es tu plan B para que una app no se quede abajo por mucho tiempo.
+        </p>
+      </article>
+
+      <!-- 5 FSx -->
+      <article class="card">
+        <h2>5. Amazon FSx</h2>
+        <p>
+          Servicio que permite lanzar y usar <strong>file systems completos</strong> en AWS
+          sin administrar hardware o software de archivos.
+        </p>
+        <p>
+          Hay variantes como FSx for Windows File Server, FSx for Lustre, etc.,
+          pensadas para apps que necesitan un sistema de archivos específico.
+        </p>
+      </article>
+
+      <!-- 6 S3 -->
+      <article class="card">
+        <h2>6. Amazon S3 (Simple Storage Service)</h2>
+        <p>
+          Es el servicio de almacenamiento de <strong>objetos</strong> de AWS.
+          Permite guardar y recuperar cualquier cantidad de datos desde cualquier lugar de la web.
+        </p>
+        <p>
+          Altísima durabilidad (11 nueves) y varias clases para optimizar costos.
+        </p>
+        <section class="csv-block" aria-labelledby="s3-clases">
+          <h2 id="s3-clases">Clases de S3</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Clase</th>
+                  <th>Descripción</th>
+                  <th>Uso ideal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>S3 Standard</td>
+                  <td>Alta disponibilidad y baja latencia</td>
+                  <td>Datos de acceso frecuente</td>
+                </tr>
+                <tr>
+                  <td>S3 Intelligent-Tiering</td>
+                  <td>Mueve objetos entre niveles automáticamente</td>
+                  <td>Patrón de acceso desconocido</td>
+                </tr>
+                <tr>
+                  <td>S3 Standard-IA</td>
+                  <td>Infrequent Access, más barato</td>
+                  <td>Backups, datos consultados ocasionalmente</td>
+                </tr>
+                <tr>
+                  <td>S3 One Zone-IA</td>
+                  <td>Una sola AZ, más barato</td>
+                  <td>Datos re-creables, menos críticos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Si en el examen dice “almacenamiento de objetos” → S3.
+        </p>
+      </article>
+
+      <!-- 7 Glacier -->
+      <article class="card">
+        <h2>7. Amazon S3 Glacier (Archivado)</h2>
+        <p>
+          Clase de almacenamiento de muy bajo costo diseñada para <strong>archivo y retención a largo plazo</strong>.
+        </p>
+        <p>Hay 3 opciones:</p>
+        <ul>
+          <li><strong>S3 Glacier Instant Retrieval:</strong> acceso en segundos para datos raramente usados.</li>
+          <li><strong>S3 Glacier Flexible Retrieval:</strong> minutos a horas, más barato.</li>
+          <li><strong>S3 Glacier Deep Archive:</strong> más barato de todos, acceso en 12-48 h.</li>
+        </ul>
+        <p>
+          Si dice “archivado” o “retención a largo plazo” → Glacier.
+        </p>
+      </article>
+
+      <!-- 8 Storage Gateway -->
+      <article class="card">
+        <h2>8. AWS Storage Gateway</h2>
+        <p>
+          Servicio <strong>híbrido</strong> que conecta entornos locales con almacenamiento en la nube de AWS.
+          Permite usar S3 desde on-prem como si fuera almacenamiento local.
+        </p>
+        <p>Modos:</p>
+        <ul>
+          <li><strong>File Gateway:</strong> se ve como archivos locales, guarda en S3 como objetos.</li>
+          <li><strong>Volume Gateway:</strong> presenta volúmenes de bloque a los servers y replica en AWS.</li>
+          <li><strong>Tape Gateway:</strong> emula una librería de cintas y guarda en S3/Glacier.</li>
+        </ul>
+        <p>
+          Útil cuando no puedes mover todo a la nube de golpe.
+        </p>
+      </article>
+
+      <!-- Resumen comparativo -->
+      <article class="card">
+        <h2>Comparación rápida</h2>
+        <section class="csv-block" aria-labelledby="comparativa-almacenamiento">
+          <h2 id="comparativa-almacenamiento">Mapa rápido de almacenamiento</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Tipo</th>
+                  <th>Para qué</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>EBS</td>
+                  <td>Bloques</td>
+                  <td>Disco para EC2</td>
+                  <td>Servidor web</td>
+                </tr>
+                <tr>
+                  <td>EFS</td>
+                  <td>Archivos compartidos</td>
+                  <td>Varias EC2 acceden a la vez</td>
+                  <td>App web con múltiples instancias</td>
+                </tr>
+                <tr>
+                  <td>S3</td>
+                  <td>Objetos</td>
+                  <td>Datos masivos, backups, estáticos</td>
+                  <td>Almacenar imágenes</td>
+                </tr>
+                <tr>
+                  <td>Glacier</td>
+                  <td>Archivo</td>
+                  <td>Retención a largo plazo</td>
+                  <td>Históricos de facturas</td>
+                </tr>
+                <tr>
+                  <td>FSx</td>
+                  <td>Archivos especializados</td>
+                  <td>Apps Windows, HPC</td>
+                  <td>File server Windows</td>
+                </tr>
+                <tr>
+                  <td>Storage Gateway</td>
+                  <td>Híbrido</td>
+                  <td>On-prem + S3</td>
+                  <td>Respaldo de oficina</td>
+                </tr>
+                <tr>
+                  <td>AWS Backup</td>
+                  <td>Gestión</td>
+                  <td>Backups centralizados</td>
+                  <td>Política para EBS, RDS</td>
+                </tr>
+                <tr>
+                  <td>Elastic Disaster Recovery</td>
+                  <td>DR</td>
+                  <td>Recuperar ante desastre</td>
+                  <td>Replica servidores on-prem</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Resumen examen -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="resumen-examen">
+          <h2 id="resumen-examen">Frases para memorizar</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Frase</th>
+                  <th>La elijo cuando…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>EBS</td>
+                  <td>“Disco de mi EC2.”</td>
+                  <td>Necesito persistencia por instancia</td>
+                </tr>
+                <tr>
+                  <td>EFS</td>
+                  <td>“Varios servidores, mismo folder.”</td>
+                  <td>Compartir archivos</td>
+                </tr>
+                <tr>
+                  <td>S3</td>
+                  <td>“Objetos duraderos y baratos.”</td>
+                  <td>Backups, imágenes, datos</td>
+                </tr>
+                <tr>
+                  <td>Glacier</td>
+                  <td>“Lo guardo pero casi no lo veo.”</td>
+                  <td>Archivo largo plazo</td>
+                </tr>
+                <tr>
+                  <td>Storage Gateway</td>
+                  <td>“Tengo on-prem y quiero S3.”</td>
+                  <td>Entorno híbrido</td>
+                </tr>
+                <tr>
+                  <td>AWS Backup</td>
+                  <td>“Quiero respaldos automáticos.”</td>
+                  <td>Políticas de backup</td>
+                </tr>
+                <tr>
+                  <td>Elastic Disaster Recovery</td>
+                  <td>“Quiero levantarme rápido tras un desastre.”</td>
+                  <td>DR y continuidad</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Atajos:  
+          • “disco para EC2” → <strong>EBS</strong>.  
+          • “compartir entre varias EC2” → <strong>EFS</strong>.  
+          • “almacenar objetos” → <strong>S3</strong>.  
+          • “archivar barato” → <strong>Glacier</strong>.  
+          • “conectar on-prem con S3” → <strong>Storage Gateway</strong>.
+        </p>
+      </article>
+
     </div>
-  </nav>
-</header>
+  </main>
 
-<section class="hero" aria-labelledby="hero-titulo">
-  <div class="hero-card">
-    <h2 class="title" id="hero-titulo">
-      ALMACENAMIENTO
-      <span class="badge">Backups · Volúmenes · Objetos · Archivos</span>
-    </h2>
-    <p class="lead">
-      AWS tiene diferentes tipos de almacenamiento según lo que necesites:
-      bloques para EC2, archivos compartidos, objetos en S3, archivado barato,
-      recuperación de desastres, etc.
-    </p>
-  </div>
-  <img src="./1.png" alt="Tipos de almacenamiento en la nube: bloques, archivos, objetos, backup" class="hero-image" loading="lazy">
-</section>
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
 
-<main>
-  <div class="grid">
-
-    <article class="card">
-      <h2>1. AWS Backup</h2>
-      <p>
-        Servicio centralizado para automatizar respaldos.
-        Creas políticas de backup y las aplicas a recursos (RDS, EBS, etc.).
-      </p>
-    </article>
-
-    <article class="card">
-      <h2>2. Amazon EBS (Elastic Block Store)</h2>
-      <p>
-        Almacenamiento en bloques para instancias EC2.
-        Los datos persisten aunque la instancia se detenga/reinicie.
-      </p>
-      <ul>
-        <li><strong>gp3 (General Purpose SSD):</strong> balance costo/rendimiento.</li>
-        <li><strong>io2 (Provisioned IOPS SSD):</strong> máximo rendimiento y baja latencia.</li>
-        <li><strong>st1 (Throughput Optimized HDD):</strong> grandes volúmenes secuenciales / logs.</li>
-        <li><strong>sc1 (Cold HDD):</strong> datos de acceso poco frecuente, muy barato.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>3. Amazon EFS (Elastic File System)</h2>
-      <p>
-        Sistema de archivos compartido, elástico, multi-AZ.
-        Varias instancias EC2 pueden montar el mismo sistema de archivos al mismo tiempo.
-      </p>
-      <ul>
-        <li><strong>EFS Standard:</strong> acceso frecuente.</li>
-        <li><strong>EFS Standard-IA:</strong> acceso infrecuente más barato.</li>
-        <li><strong>EFS One Zone:</strong> almacena en una sola AZ (menos costo, menos redundancia).</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>4. AWS Elastic Disaster Recovery</h2>
-      <p>
-        Replica continuamente sistemas (físicos, virtuales o en la nube)
-        hacia AWS para recuperación rápida después de un desastre.
-      </p>
-    </article>
-
-    <article class="card">
-      <h2>5. Amazon FSx</h2>
-      <p>
-        Sistemas de archivos completos y administrados (por ejemplo, compatibles con Windows File Server
-        o Lustre) sin tener que montar tu propio servidor de archivos.
-      </p>
-    </article>
-
-    <article class="card">
-      <h2>6. Amazon S3</h2>
-      <p>
-        Almacenamiento de objetos. Guarda prácticamente cualquier cantidad de datos
-        y accede desde cualquier lugar.
-      </p>
-      <ul>
-        <li><strong>S3 Standard:</strong> acceso frecuente, alta disponibilidad.</li>
-        <li><strong>S3 Intelligent-Tiering:</strong> mueve objetos entre niveles según el patrón de acceso, para ahorrar costo.</li>
-        <li><strong>S3 Standard-IA:</strong> acceso infrecuente pero recuperación rápida.</li>
-        <li><strong>S3 One Zone-IA:</strong> datos en una sola zona de disponibilidad (más barato, menos resiliencia).</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>7. Amazon Glacier (clases S3 Glacier)</h2>
-      <p>
-        Almacenamiento de muy bajo costo para archivo y retención a largo plazo.
-      </p>
-      <ul>
-        <li><strong>S3 Glacier Instant Retrieval:</strong> acceso en segundos a datos raramente usados.</li>
-        <li><strong>S3 Glacier Flexible Retrieval:</strong> bajo costo, recuperación en minutos a horas.</li>
-        <li><strong>S3 Glacier Deep Archive:</strong> opción más barata, recuperación en ~12–48h.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>8. AWS Storage Gateway</h2>
-      <p>
-        Servicio híbrido que conecta entornos locales con almacenamiento en AWS.
-      </p>
-      <ul>
-        <li><strong>File Gateway:</strong> expone “archivos” locales pero los guarda en S3 como objetos.</li>
-        <li><strong>Volume Gateway:</strong> volúmenes tipo bloque montables on-prem, replicados en AWS.</li>
-        <li><strong>Tape Gateway:</strong> emula librerías de cinta física y guarda datos en S3/Glacier.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>Resumen rápido tipo examen</h2>
-      <section class="csv-block" aria-labelledby="storage-mapa">
-        <h2 id="storage-mapa">Mapa mental: Almacenamiento</h2>
-        <div class="csv-wrap">
-          <table class="csvlike">
-            <thead>
-              <tr>
-                <th>Servicio</th>
-                <th>Tipo</th>
-                <th>Piensa en…</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>EBS</td>
-                <td>Bloques para EC2</td>
-                <td>“Disco duro” de la instancia</td>
-              </tr>
-              <tr>
-                <td>EFS</td>
-                <td>Archivos compartidos</td>
-                <td>Varias EC2 montan el mismo FS</td>
-              </tr>
-              <tr>
-                <td>S3</td>
-                <td>Objetos</td>
-                <td>Buckets, datos masivos, web assets</td>
-              </tr>
-              <tr>
-                <td>Glacier</td>
-                <td>Archivo barato largo plazo</td>
-                <td>Backups fríos / históricos</td>
-              </tr>
-              <tr>
-                <td>Backup</td>
-                <td>Gestión central de respaldos</td>
-                <td>Políticas automáticas</td>
-              </tr>
-              <tr>
-                <td>Elastic Disaster Recovery</td>
-                <td>Recuperación ante desastres</td>
-                <td>Réplicas listas para levantar rápido</td>
-              </tr>
-              <tr>
-                <td>FSx</td>
-                <td>File systems especializados</td>
-                <td>Windows FS, Lustre, etc.</td>
-              </tr>
-              <tr>
-                <td>Storage Gateway</td>
-                <td>Híbrido on-prem ↔ AWS</td>
-                <td>File/Volume/Tape hacia S3 y Glacier</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </article>
-
-  </div>
-</main>
-
-<footer class="site-footer">
-  <span>© 2025 Study Cloud</span>
-  <span>Hecho con ☁️ y mucha práctica</span>
-</footer>
 </body>
 </html>
+

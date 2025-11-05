@@ -1,194 +1,622 @@
-<!-- seguridad-identidad-conformidad.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Study Cloud — Seguridad, Identidad y Conformidad</title>
+  <title>Study Cloud — Seguridad, Identidad y Conformidad en AWS</title>
   <style>
     :root {
-      --bg:#0b0f14; --surface:#151c25; --accent:#3ba6f7; --accent2:#67e8f9; --accent3:#a78bfa;
-      --text:#e9eef6; --muted:#9db0c5;
-      --radius:18px; --shadow:0 12px 30px rgba(59,166,247,0.15);
-      --border:1px solid rgba(255,255,255,.06);
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(59,166,247,0.15);
+      --border: 1px solid rgba(255,255,255,.06);
     }
-    *,*::before,*::after{box-sizing:border-box;}html,body{height:100%;margin:0;}
-    body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
       background:
-        radial-gradient(1200px 800px at 10% -10%,#102843 0%,transparent 60%),
-        radial-gradient(1000px 700px at 110% 10%,#153b5b 0%,transparent 60%),
-        var(--bg);color:var(--text);line-height:1.6;}
-    header.site-header{position:sticky;top:0;z-index:50;background:rgba(23,33,49,0.75);backdrop-filter:saturate(1.2) blur(10px);border-bottom:var(--border);}
-    nav.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;}
-    .brand{display:flex;align-items:center;gap:12px;}
-    .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent)0%,var(--accent2)60%,var(--accent3)100%);box-shadow:0 6px 16px rgba(167,139,250,.35);object-fit:cover;}
-    .brand h2{font-size:18px;margin:0;letter-spacing:.3px;}
-    .menu a{text-decoration:none;font-weight:600;margin-left:12px;padding:8px 12px;border-radius:999px;color:var(--text);transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease;}
-    .menu a:hover{background:var(--surface);box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px);}
-    .hero{max-width:1100px;margin:28px auto 0;padding:24px 16px;display:grid;gap:18px;grid-template-columns:1fr;}
-    .hero-card{background:linear-gradient(180deg,#0e141b,#0b0f14);border:var(--border);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;}
-    .title{display:inline-flex;align-items:center;gap:10px;font-size:clamp(24px,3.5vw,38px);margin:0 0 6px;letter-spacing:.4px;}
-    .badge{font-size:12px;font-weight:700;letter-spacing:.6px;background:var(--accent);color:#071019;padding:6px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(59,166,247,.32);}
-    .lead{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,2.4vw,18px);}
-    .hero-image{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;max-height:400px;justify-self:center;}
-    main{padding:12px 16px 48px;}
-    .grid{max-width:1100px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr;}
-    .card{background:var(--surface);border:var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
-    .card h2{margin:0 0 6px;font-size:20px;}
-    .card p{margin:6px 0 12px;color:var(--muted);}
-    .csv-block{max-width:1100px;margin:28px auto;padding:16px;background:var(--surface);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
-    .csv-block h2{margin:0 0 12px;color:var(--accent2);text-align:center;font-size:clamp(18px,2vw,22px);}
-    .csv-wrap{overflow:auto;}
-    .csvlike{width:100%;min-width:700px;border-collapse:collapse;font-size:0.9rem;color:var(--text);background:linear-gradient(180deg,#0e141b,#0b0f14);}
-    .csvlike thead th{position:sticky;top:0;background:#111823;color:var(--accent);text-align:left;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;vertical-align:top;white-space:nowrap;}
-    .csvlike td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.06);vertical-align:top;}
-    .csvlike td:last-child,.csvlike th:last-child{border-right:none;}
-    .csvlike tbody tr:hover{background:rgba(59,166,247,.06);}
-    footer.site-footer{max-width:1100px;margin:28px auto 40px;padding:0 16px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;}
-    @media(min-width:820px){.hero{grid-template-columns:1.2fr .8fr;align-items:start;}.hero-image{width:100%;}}
+        radial-gradient(1200px 800px at 10% -10%, #102843 0%, transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, #153b5b 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: rgba(23,33,49,0.75);
+      border-bottom: var(--border);
+    }
+    nav.nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      box-shadow: 0 6px 16px rgba(167,139,250,.35);
+    }
+    .brand h2 { margin: 0; font-size: 18px; }
+    .menu a {
+      text-decoration: none; font-weight: 600; margin-left: 12px;
+      padding: 8px 12px; border-radius: 999px;
+      transition: .2s;
+    }
+    .menu a:hover {
+      background: var(--surface);
+      box-shadow: 0 6px 16px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      max-width: 1100px; margin: 28px auto 0; padding: 24px 16px;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      border: var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .title {
+      display: inline-flex; gap: 10px; align-items: center;
+      font-size: clamp(24px, 3.5vw, 38px);
+      margin: 0 0 6px;
+    }
+    .badge {
+      font-size: 12px; font-weight: 700; letter-spacing: .5px;
+      background: var(--accent); color: #071019;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .lead { margin: 8px 0 0; color: var(--muted); }
+    .hero-image {
+      width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 400px; object-fit: cover; justify-self: center;
+    }
+
+    main { padding: 12px 16px 48px; }
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; gap: 18px; grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .card p { margin: 6px 0 12px; color: var(--muted); }
+    ul { color: var(--muted); margin-top: 0; }
+
+    .csv-block {
+      max-width: 1100px; margin: 28px auto; padding: 16px;
+      background: var(--surface); border: var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .csv-block h2 {
+      margin: 0 0 12px; text-align: center;
+      color: var(--accent2); font-size: 18px;
+    }
+    .csv-wrap { overflow: auto; }
+    .csvlike {
+      width: 100%; border-collapse: collapse;
+      background: linear-gradient(180deg, #0e141b, #0b0f14);
+      min-width: 820px;
+    }
+    .csvlike thead th {
+      position: sticky; top: 0; background: #111823;
+      color: var(--accent); text-align: left;
+      padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+      white-space: nowrap;
+    }
+    .csvlike td {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.04);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .csvlike td:last-child, .csvlike th:last-child { border-right: none; }
+    .csvlike tbody tr:hover { background: rgba(59,166,247,.05); }
+
+    footer.site-footer {
+      max-width: 1100px; margin: 28px auto 40px; padding: 0 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr .8fr; align-items: start; }
+    }
   </style>
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav" aria-label="Principal">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"></span>
-      <h2>Study Cloud</h2>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h2>Study Cloud</h2>
+      </div>
+      <div class="menu">
+        <a href="../index.html">inicio</a>
+        <a href="../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-card">
+      <h1 class="title" id="hero-titulo">
+        SEGURIDAD, IDENTIDAD Y CONFORMIDAD
+        
+      </h1>
+      <p class="lead">
+        Estos servicios son los que mantienen tu cuenta segura: controlan quién entra (identidad),
+        qué puede hacer (autorización), cómo se protegen los datos (cifrado) y cómo demuestras
+        que cumples con las normas (conformidad).
+      </p>
+      <p class="lead">
+        Aquí están IAM, KMS, Cognito, Shield, WAF, GuardDuty, Security Hub y varias herramientas de auditoría.
+        Son muy preguntados porque son la base de cualquier arquitectura en AWS.
+      </p>
     </div>
-    <div class="menu" role="navigation">
-      <a href="../../index.html">inicio</a>
-      <a href="../../Cloud-practitioner/cloudpractitioner.html">Cloud-Practitioner</a>
+    <img src="se.png" alt="Seguridad en la nube de AWS con candado y controles" class="hero-image" loading="lazy">
+  </section>
+
+  <main>
+    <div class="grid">
+
+      <!-- Intro general -->
+      <article class="card">
+        <h2>¿Qué cubre esta familia?</h2>
+        <p>
+          AWS aplica el modelo de <strong>responsabilidad compartida</strong>:
+          AWS asegura la nube (infraestructura), tú aseguras lo que pones en la nube.
+          Estos servicios son las herramientas que tú usas para asegurar tus recursos.
+        </p>
+        <ul>
+          <li><strong>Identidad y acceso:</strong> quién puede entrar (IAM, IAM Identity Center, Directory Service, Cognito).</li>
+          <li><strong>Protección de datos:</strong> cifrado y manejo de claves (KMS, CloudHSM, Secrets Manager, Certificate Manager).</li>
+          <li><strong>Detección de amenazas:</strong> GuardDuty, Inspector, Detective.</li>
+          <li><strong>Gobierno y cumplimiento:</strong> Artifact, Audit Manager, Security Hub.</li>
+          <li><strong>Protección perimetral:</strong> Shield, WAF, Firewall Manager.</li>
+        </ul>
+      </article>
+
+      <!-- 1 AWS Artifact -->
+      <article class="card">
+        <h2>1. AWS Artifact</h2>
+        <p>
+          Servicio de auditoría y cumplimiento que da acceso bajo demanda a documentos de seguridad de AWS:
+          informes, certificaciones, acuerdos legales, etc.
+        </p>
+        <p>
+          Útil cuando tu empresa necesita evidencias de que AWS cumple con normas (ISO, SOC, PCI).
+        </p>
+      </article>
+
+      <!-- 2 Audit Manager -->
+      <article class="card">
+        <h2>2. AWS Audit Manager</h2>
+        <p>
+          Servicio que <strong>automatiza la recolección de evidencia</strong> para auditorías
+          y evaluaciones de cumplimiento en la nube.
+        </p>
+        <ul>
+          <li>Reduce trabajo manual de auditoría.</li>
+          <li>Recolecta y organiza evidencias automáticamente.</li>
+          <li>Sirve para frameworks tipo GDPR, HIPAA, etc.</li>
+        </ul>
+      </article>
+
+      <!-- 3 Certificate Manager -->
+      <article class="card">
+        <h2>3. AWS Certificate Manager (ACM)</h2>
+        <p>
+          Servicio que aprovisiona, administra y renueva certificados SSL/TLS de forma automática.
+          Los certificados permiten HTTPS y cifrado de tráfico.
+        </p>
+        <p>
+          Úsalo cuando necesitas HTTPS en CloudFront, ALB o API Gateway sin manejar certificados a mano.
+        </p>
+      </article>
+
+      <!-- 4 CloudHSM -->
+      <article class="card">
+        <h2>4. AWS CloudHSM</h2>
+        <p>
+          Servicio que te da <strong>módulos de seguridad hardware dedicados (HSM)</strong>
+          para generar y almacenar claves criptográficas en hardware que tú controlas.
+        </p>
+        <p>
+          Es para casos con regulaciones muy estrictas donde no basta con KMS.
+        </p>
+      </article>
+
+      <!-- 5 Amazon Cognito -->
+      <article class="card">
+        <h2>5. Amazon Cognito</h2>
+        <p>
+          Servicio para añadir autenticación, autorización y gestión de usuarios a tus apps web y móviles.
+          Es básicamente un sistema de inicio de sesión gestionado.
+        </p>
+        <ul>
+          <li>Login con usuario/contraseña.</li>
+          <li>Login social (Google, Facebook, etc.).</li>
+          <li>Control de acceso por grupos.</li>
+        </ul>
+        <p>
+          Si una pregunta dice “añadir login a la aplicación” → Cognito.
+        </p>
+      </article>
+
+      <!-- 6 Amazon Detective -->
+      <article class="card">
+        <h2>6. Amazon Detective</h2>
+        <p>
+          Servicio que analiza automáticamente los registros de seguridad (CloudTrail, VPC Flow Logs, GuardDuty)
+          para <strong>investigar y visualizar actividades sospechosas</strong>.
+        </p>
+        <p>
+          Es como una herramienta forense dentro de AWS.
+        </p>
+      </article>
+
+      <!-- 7 AWS Directory Service -->
+      <article class="card">
+        <h2>7. AWS Directory Service</h2>
+        <p>
+          Servicio para configurar y administrar directorios de usuarios en la nube,
+          e integrar con Active Directory corporativo.
+        </p>
+        <p>
+          Útil cuando quieres que tus usuarios de AD accedan a recursos AWS.
+        </p>
+      </article>
+
+      <!-- 8 Firewall Manager -->
+      <article class="card">
+        <h2>8. AWS Firewall Manager</h2>
+        <p>
+          Servicio que permite administrar de forma <strong>centralizada</strong> las reglas de seguridad
+          (por ejemplo de AWS WAF, Shield Advanced, grupos de seguridad) en múltiples cuentas y recursos.
+        </p>
+        <p>
+          Ideal cuando tienes muchas cuentas y quieres las mismas políticas de firewall en todas.
+        </p>
+      </article>
+
+      <!-- 9 GuardDuty -->
+      <article class="card">
+        <h2>9. Amazon GuardDuty</h2>
+        <p>
+          Servicio de <strong>detección inteligente de amenazas</strong> que analiza tu cuenta de AWS
+          para identificar comportamientos maliciosos o inusuales.
+        </p>
+        <ul>
+          <li>Detecta accesos no autorizados.</li>
+          <li>Detecta exfiltración de datos.</li>
+          <li>No tienes que instalar agentes complicados.</li>
+        </ul>
+        <p>
+          Si ves “detección de amenazas administrada” → GuardDuty.
+        </p>
+      </article>
+
+      <!-- 10 IAM -->
+      <article class="card">
+        <h2>10. AWS IAM (Identity and Access Management)</h2>
+        <p>
+          Servicio base para controlar <strong>quién</strong> puede acceder a los recursos de AWS
+          y <strong>qué</strong> acciones puede realizar.
+        </p>
+        <ul>
+          <li>Usuarios, grupos, roles.</li>
+          <li>Policies (JSON) para permitir/denegar.</li>
+          <li>Integración con servicios para acceso temporal.</li>
+        </ul>
+        <p>
+          Es el núcleo de seguridad de AWS. Siempre aparece.
+        </p>
+      </article>
+
+      <!-- 11 IAM Identity Center -->
+      <article class="card">
+        <h2>11. AWS IAM Identity Center</h2>
+        <p>
+          Servicio que permite <strong>gestionar el acceso centralizado</strong> a múltiples cuentas AWS
+          y aplicaciones empresariales con SSO (single sign-on).
+        </p>
+        <p>
+          Es el “centro de identidad” moderno de AWS (reemplazo del antiguo SSO).
+        </p>
+      </article>
+
+      <!-- 12 Amazon Inspector -->
+      <article class="card">
+        <h2>12. Amazon Inspector</h2>
+        <p>
+          Servicio que evalúa automáticamente la seguridad de los recursos (por ejemplo instancias EC2,
+          imágenes de contenedor, Lambda) buscando <strong>vulnerabilidades y configuraciones inseguras</strong>.
+        </p>
+        <p>
+          Muy útil para detectar CVEs y parches pendientes.
+        </p>
+      </article>
+
+      <!-- 13 KMS -->
+      <article class="card">
+        <h2>13. AWS KMS (Key Management Service)</h2>
+        <p>
+          Servicio para crear, administrar y controlar claves de cifrado usadas para proteger tus datos en AWS.
+        </p>
+        <ul>
+          <li>Integrado con la mayoría de los servicios (S3, EBS, RDS...).</li>
+          <li>Control de quién puede usar qué clave.</li>
+          <li>Rotación automática.</li>
+        </ul>
+        <p>
+          Si la pregunta dice “cifrar datos en reposo” → KMS.
+        </p>
+      </article>
+
+      <!-- 14 Macie -->
+      <article class="card">
+        <h2>14. Amazon Macie</h2>
+        <p>
+          Servicio que usa machine learning para <strong>descubrir, clasificar y proteger datos sensibles</strong>
+          almacenados en Amazon S3.
+        </p>
+        <p>
+          Detecta por ejemplo datos personales, tarjetas, etc.
+        </p>
+      </article>
+
+      <!-- 15 RAM -->
+      <article class="card">
+        <h2>15. AWS Resource Access Manager (RAM)</h2>
+        <p>
+          Servicio que permite <strong>compartir de manera segura</strong> recursos de AWS con otras cuentas
+          sin necesidad de duplicarlos.
+        </p>
+        <p>
+          Muy útil en entornos multi-cuenta con AWS Organizations.
+        </p>
+      </article>
+
+      <!-- 16 Secrets Manager -->
+      <article class="card">
+        <h2>16. AWS Secrets Manager</h2>
+        <p>
+          Servicio para almacenar, administrar y recuperar de forma segura credenciales,
+          contraseñas, claves API y otros secretos usados por las aplicaciones.
+        </p>
+        <ul>
+          <li>Rotación automática.</li>
+          <li>Integración con RDS.</li>
+          <li>Acceso controlado vía IAM.</li>
+        </ul>
+        <p>
+          Si ves “guardar contraseñas de forma segura” → Secrets Manager.
+        </p>
+      </article>
+
+      <!-- 17 Security Hub -->
+      <article class="card">
+        <h2>17. AWS Security Hub</h2>
+        <p>
+          Servicio que <strong>centraliza y organiza</strong> la información de seguridad que viene de múltiples servicios
+          (GuardDuty, Inspector, Macie, Firewall Manager…) en un solo panel.
+        </p>
+        <p>
+          Ideal para tener “la foto de seguridad” de toda la cuenta.
+        </p>
+      </article>
+
+      <!-- 18 Shield -->
+      <article class="card">
+        <h2>18. AWS Shield</h2>
+        <p>
+          Servicio que protege aplicaciones y servicios contra ataques DDoS.
+        </p>
+        <ul>
+          <li><strong>Shield Standard:</strong> protección automática básica (incluida).</li>
+          <li><strong>Shield Advanced:</strong> protección avanzada, mayor soporte, integración con WAF.</li>
+        </ul>
+      </article>
+
+      <!-- 19 WAF -->
+      <article class="card">
+        <h2>19. AWS WAF (Web Application Firewall)</h2>
+        <p>
+          Servicio que protege a nivel de aplicación (capa 7) sitios web y APIs contra ataques comunes:
+          SQL injection, XSS, requests maliciosas.
+        </p>
+        <p>
+          Se coloca delante de CloudFront, ALB o API Gateway.
+        </p>
+      </article>
+
+      <!-- Comparativa -->
+      <article class="card">
+        <h2>Comparación rápida</h2>
+        <section class="csv-block" aria-labelledby="comparativa-seg">
+          <h2 id="comparativa-seg">Mapa rápido de seguridad</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Rol principal</th>
+                  <th>Palabras clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IAM</td>
+                  <td>Quién puede hacer qué</td>
+                  <td>identidad · permisos</td>
+                </tr>
+                <tr>
+                  <td>KMS</td>
+                  <td>Claves de cifrado</td>
+                  <td>cifrado en reposo</td>
+                </tr>
+                <tr>
+                  <td>Secrets Manager</td>
+                  <td>Guardar secretos</td>
+                  <td>contraseñas · rotación</td>
+                </tr>
+                <tr>
+                  <td>GuardDuty</td>
+                  <td>Detectar amenazas</td>
+                  <td>análisis inteligente</td>
+                </tr>
+                <tr>
+                  <td>Security Hub</td>
+                  <td>Panel de seguridad</td>
+                  <td>centralizar hallazgos</td>
+                </tr>
+                <tr>
+                  <td>WAF</td>
+                  <td>Proteger app web</td>
+                  <td>bloquear ataques web</td>
+                </tr>
+                <tr>
+                  <td>Shield</td>
+                  <td>Proteger contra DDoS</td>
+                  <td>capa de red</td>
+                </tr>
+                <tr>
+                  <td>Cognito</td>
+                  <td>Login para apps</td>
+                  <td>usuarios finales</td>
+                </tr>
+                <tr>
+                  <td>Inspector</td>
+                  <td>Buscar vulnerabilidades</td>
+                  <td>escaneo continuo</td>
+                </tr>
+                <tr>
+                  <td>Macie</td>
+                  <td>Datos sensibles en S3</td>
+                  <td>clasificación</td>
+                </tr>
+                <tr>
+                  <td>Firewall Manager</td>
+                  <td>Políticas de firewall centralizadas</td>
+                  <td>multi-cuenta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Resumen tipo examen -->
+      <article class="card">
+        <h2>Resumen rápido tipo examen</h2>
+        <section class="csv-block" aria-labelledby="resumen-examen">
+          <h2 id="resumen-examen">Frases para memorizar</h2>
+          <div class="csv-wrap">
+            <table class="csvlike">
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Frase</th>
+                  <th>La elijo cuando…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IAM</td>
+                  <td>“Control de acceso básico.”</td>
+                  <td>Usuarios, roles, policies</td>
+                </tr>
+                <tr>
+                  <td>Cognito</td>
+                  <td>“Login para mi app.”</td>
+                  <td>Usuarios finales</td>
+                </tr>
+                <tr>
+                  <td>KMS</td>
+                  <td>“Cifrar mis datos.”</td>
+                  <td>Integración con S3/EBS/RDS</td>
+                </tr>
+                <tr>
+                  <td>Secrets Manager</td>
+                  <td>“Guardar contraseñas.”</td>
+                  <td>rotación automática</td>
+                </tr>
+                <tr>
+                  <td>GuardDuty</td>
+                  <td>“Detecta cosas raras.”</td>
+                  <td>amenazas</td>
+                </tr>
+                <tr>
+                  <td>Security Hub</td>
+                  <td>“Verlo todo junto.”</td>
+                  <td>consolidación</td>
+                </tr>
+                <tr>
+                  <td>WAF</td>
+                  <td>“Proteger mi web.”</td>
+                  <td>SQLi, XSS</td>
+                </tr>
+                <tr>
+                  <td>Shield</td>
+                  <td>“Parar DDoS.”</td>
+                  <td>disponibilidad</td>
+                </tr>
+                <tr>
+                  <td>Inspector</td>
+                  <td>“Buscar vulnerabilidades.”</td>
+                  <td>escaneo de instancias</td>
+                </tr>
+                <tr>
+                  <td>Artifact</td>
+                  <td>“Quiero documentos de cumplimiento de AWS.”</td>
+                  <td>auditores</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p>
+          Atajos:  
+          • “cifrar y administrar claves” → <strong>KMS</strong>.  
+          • “guardar secretos y rotarlos” → <strong>Secrets Manager</strong>.  
+          • “detectar amenazas automáticamente” → <strong>GuardDuty</strong>.  
+          • “proteger aplicación web” → <strong>AWS WAF</strong>.  
+          • “proteger contra DDoS” → <strong>AWS Shield</strong>.  
+          • “quiero login de usuarios” → <strong>Amazon Cognito</strong>.
+        </p>
+      </article>
+
     </div>
-  </nav>
-</header>
+  </main>
 
-<section class="hero" aria-labelledby="hero-titulo">
-  <div class="hero-card">
-    <h2 class="title" id="hero-titulo">
-      SEGURIDAD, IDENTIDAD Y CONFORMIDAD
-      <span class="badge">Identidad · Cifrado · Cumplimiento</span>
-    </h2>
-    <p class="lead">
-      Esta capa cubre identidad y acceso, cifrado, detección de amenazas,
-      cumplimiento regulatorio y protección contra ataques.
-    </p>
-    <p class="lead">
-      Básicamente: ¿quién entra?, ¿a qué puede acceder?, ¿los datos están seguros?,
-      ¿hay anomalías?, ¿cumplo con las normas?
-    </p>
-  </div>
-  <img src="./1.png" alt="Seguridad, amenazas y cumplimiento normativo en AWS" class="hero-image" loading="lazy">
-</section>
+  <footer class="site-footer">
+    <span>© 2025 Study Cloud</span>
+    <span>Hecho con ☁️ y mucha práctica</span>
+  </footer>
 
-<main>
-  <div class="grid">
-
-    <article class="card">
-      <h2>Servicios principales</h2>
-      <ul>
-        <li><strong>AWS Artifact:</strong> Acceso a documentación de cumplimiento y seguridad (auditorías, acuerdos legales).</li>
-        <li><strong>AWS Audit Manager:</strong> Automatiza la recolección de evidencia para auditorías de cumplimiento.</li>
-        <li><strong>AWS Certificate Manager (ACM):</strong> Maneja certificados SSL/TLS para HTTPS seguro.</li>
-        <li><strong>AWS CloudHSM:</strong> HSM dedicado; genera y guarda claves criptográficas en hardware controlado por ti.</li>
-        <li><strong>Amazon Cognito:</strong> Autenticación y gestión de usuarios (login, registro, tokens).</li>
-        <li><strong>Amazon Detective:</strong> Analiza logs de seguridad para investigar comportamientos sospechosos.</li>
-        <li><strong>AWS Directory Service:</strong> Maneja directorios de usuarios (tipo Active Directory) en AWS.</li>
-        <li><strong>AWS Firewall Manager:</strong> Administra reglas de seguridad y firewalls en múltiples cuentas desde un punto central.</li>
-        <li><strong>Amazon GuardDuty:</strong> Detección inteligente de amenazas y actividad anómala.</li>
-        <li><strong>AWS IAM:</strong> Control de acceso: quién puede hacer qué en cada recurso de AWS.</li>
-        <li><strong>AWS IAM Identity Center:</strong> Acceso centralizado SSO para múltiples cuentas y apps empresariales.</li>
-        <li><strong>Amazon Inspector:</strong> Evalúa vulnerabilidades y configuraciones inseguras en tus recursos.</li>
-        <li><strong>AWS KMS:</strong> Cifrado administrado. Crea y controla claves de cifrado para proteger tus datos.</li>
-        <li><strong>Amazon Macie:</strong> Usa ML para detectar datos sensibles en S3 (por ejemplo datos personales).</li>
-        <li><strong>AWS RAM (Resource Access Manager):</strong> Comparte recursos entre cuentas de forma segura sin duplicar.</li>
-        <li><strong>AWS Secrets Manager:</strong> Almacena y rota secretos (contraseñas, tokens, keys) de forma segura.</li>
-        <li><strong>AWS Security Hub:</strong> Consolida hallazgos de seguridad de varios servicios en un panel único.</li>
-        <li><strong>AWS Shield:</strong> Protección contra ataques DDoS.</li>
-        <li><strong>AWS WAF:</strong> Firewall para aplicaciones web / APIs. Protege contra ataques comunes (SQLi, XSS, etc.).</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2>Resumen rápido tipo examen</h2>
-      <section class="csv-block" aria-labelledby="sec-mapa">
-        <h2 id="sec-mapa">Mapa mental: Seguridad en AWS</h2>
-        <div class="csv-wrap">
-          <table class="csvlike">
-            <thead>
-              <tr>
-                <th>Servicio</th>
-                <th>Rol</th>
-                <th>Frase clave</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>IAM</td>
-                <td>Identidad y permisos</td>
-                <td>Quién puede hacer qué</td>
-              </tr>
-              <tr>
-                <td>Identity Center</td>
-                <td>Acceso centralizado / SSO multi-cuenta</td>
-                <td>Login empresarial unificado</td>
-              </tr>
-              <tr>
-                <td>KMS</td>
-                <td>Cifrado de datos</td>
-                <td>Gestiona claves</td>
-              </tr>
-              <tr>
-                <td>Secrets Manager</td>
-                <td>Guardar y rotar secretos</td>
-                <td>Contraseñas / tokens seguros</td>
-              </tr>
-              <tr>
-                <td>GuardDuty</td>
-                <td>Detección de amenazas</td>
-                <td>Actividad sospechosa</td>
-              </tr>
-              <tr>
-                <td>Security Hub</td>
-                <td>Panel central de seguridad</td>
-                <td>Reúne hallazgos</td>
-              </tr>
-              <tr>
-                <td>Shield</td>
-                <td>Protección DDoS</td>
-                <td>Evita tiradas masivas</td>
-              </tr>
-              <tr>
-                <td>WAF</td>
-                <td>Firewall de capa aplicación</td>
-                <td>Bloquea SQLi, XSS, etc.</td>
-              </tr>
-              <tr>
-                <td>CloudHSM</td>
-                <td>HSM dedicado</td>
-                <td>Claves en hardware propio</td>
-              </tr>
-              <tr>
-                <td>Inspector</td>
-                <td>Vulnerabilidades</td>
-                <td>Evalúa seguridad técnica</td>
-              </tr>
-              <tr>
-                <td>Macie</td>
-                <td>Datos sensibles en S3</td>
-                <td>Descubre PII</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </article>
-
-  </div>
-</main>
-
-<footer class="site-footer">
-  <span>© 2025 Study Cloud</span>
-  <span>Hecho con ☁️ y mucha práctica</span>
-</footer>
 </body>
 </html>
