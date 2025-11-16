@@ -4,20 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Study Cloud — AWS en mis palabras</title>
+  <meta name="description" content="Aprende AWS y Cloud Computing con explicaciones claras y sencillas. Guías, tutoriales y recursos para certificaciones AWS.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
   <style>
     /* =========================
        🎨 Paleta oscura azulada
        ========================= */
     :root {
-      --bg: #0b0f14;           /* Fondo principal, casi negro azulado */
-      --surface: #151c25;      /* Secciones o tarjetas */
-      --surface-2: #172131;    /* Header o bloques destacados */
-      --accent: #3ba6f7;       /* Azul brillante (acento principal) */
-      --accent2: #67e8f9;      /* Cian suave para hover o detalles */
-      --accent3: #a78bfa;      /* Violeta sutil de contraste */
-      --accent4: #facc15;      /* Amarillo para resaltar */
-      --text: #e9eef6;         /* Texto principal */
-      --muted: #9db0c5;        /* Texto secundario */
+      --bg: #0b0f14;
+      --surface: #151c25;
+      --surface-2: #172131;
+      --accent: #3ba6f7;
+      --accent2: #67e8f9;
+      --accent3: #a78bfa;
+      --accent4: #facc15;
+      --text: #e9eef6;
+      --muted: #9db0c5;
       --radius: 18px;
       --shadow: 0 12px 30px rgba(59,166,247,0.15);
       --border: 1px solid rgba(255,255,255,.06);
@@ -37,6 +39,7 @@
         var(--bg);
       color: var(--text);
       line-height: 1.6;
+      scroll-behavior: smooth;
     }
     a { color: inherit; }
 
@@ -48,38 +51,102 @@
     }
 
     /* =========================
-       Header (glass ligero)
+       Header (glass mejorado)
        ========================= */
     header.site-header {
       position: sticky; top: 0; z-index: 50;
-      backdrop-filter: saturate(1.2) blur(10px);
-      background: rgba(23,33,49,0.75); /* Fallback sólido */
-      border-bottom: var(--border);
+      backdrop-filter: saturate(1.2) blur(20px);
+      background: linear-gradient(135deg, rgba(23,33,49,0.9), rgba(21,28,37,0.85));
+      border-bottom: 1px solid rgba(59,166,247,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
     nav.nav {
       max-width: 1100px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
+      padding: 16px 20px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { 
+      display: flex; align-items: center; gap: 14px;
+      transition: transform .2s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .brand:hover {
+      transform: scale(1.02);
+    }
     .logo {
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
-      box-shadow: 0 6px 16px rgba(167,139,250,.35);
-      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(59,166,247,.4);
+      position: relative;
+      transition: all .3s ease;
     }
-    .brand h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+    .logo svg {
+      width: 28px; height: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    .logo::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 14px;
+      background: linear-gradient(45deg, var(--accent), var(--accent2), var(--accent3));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .brand:hover .logo {
+      transform: rotate(5deg) scale(1.05);
+    }
+    .brand:hover .logo::after {
+      opacity: 0.3;
+    }
+    .brand h1 { 
+      font-size: 20px; margin: 0; letter-spacing: .4px;
+      background: linear-gradient(135deg, var(--text), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
 
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .menu a{
-      text-decoration: none; font-weight: 600; margin-left: 12px;
-      padding: 8px 12px; border-radius: 999px;
-      color: var(--text);
-      transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+      text-decoration: none; font-weight: 600;
+      padding: 10px 16px; border-radius: 12px;
+      color: var(--text); font-size: 14px;
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu a::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity .3s ease;
+      z-index: -1;
     }
     .menu a:hover{
-      background: var(--surface);
-      box-shadow: 0 6px 16px rgba(0,0,0,.2);
-      transform: translateY(-1px);
+      color: #071019;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59,166,247,.3);
+    }
+    .menu a:hover::before {
+      opacity: 1;
+    }
+    .menu a.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #071019;
+      box-shadow: 0 6px 16px rgba(59,166,247,.4);
     }
 
     /* =========================
@@ -104,7 +171,7 @@
     }
     .badge{
       font-size: 12px; font-weight: 700; letter-spacing: .6px;
-      background: var(--accent); color: #071019; /* buen contraste */
+      background: var(--accent); color: #071019;
       padding: 6px 10px; border-radius: 999px;
       box-shadow: 0 8px 20px rgba(59,166,247,.32);
     }
@@ -121,38 +188,104 @@
     /* =========================
        Contenido principal
        ========================= */
-    main { padding: 12px 16px 48px; }
+    main { padding: 20px 16px 60px; }
     .grid {
-      max-width: 1100px; margin: 0 auto; display: grid; gap: 18px;
+      max-width: 1100px; margin: 0 auto; display: grid; gap: 32px;
       grid-template-columns: 1fr;
     }
     .card {
-      background: var(--surface);
+      background: linear-gradient(145deg, var(--surface), rgba(21,28,37,0.8));
       border: var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 32px;
       box-shadow: var(--shadow);
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
     }
-    .card h2 { margin: 0 0 6px; font-size: 20px; }
-    .card p  { margin: 6px 0 12px; color: var(--muted); }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(59,166,247,0.25);
+      border-color: rgba(59,166,247,0.3);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+    .card h2 { 
+      margin: 0 0 20px; font-size: 28px;
+      background: linear-gradient(135deg, var(--text), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+    .card h3 {
+      color: var(--accent);
+      font-size: 18px;
+      margin: 24px 0 8px;
+      font-weight: 600;
+    }
+    .card p { 
+      margin: 12px 0 20px; 
+      color: var(--muted); 
+      line-height: 1.8;
+      font-size: 16px;
+    }
 
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .actions { 
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-top: 28px;
+    }
     .btn{
       appearance: none; border: none; cursor: pointer;
-      padding: 12px 16px; border-radius: 14px; font-weight: 700;
-      transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+      padding: 14px 20px; border-radius: 12px; font-weight: 700;
+      transition: all .3s ease;
       text-decoration: none; display: inline-block;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left .5s ease;
+    }
+    .btn:hover::before {
+      left: 100%;
     }
     .btn-primary{
       background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #071019; box-shadow: 0 10px 22px rgba(40, 101, 199, 0.28);
+      color: #071019; 
+      box-shadow: 0 8px 25px rgba(59,166,247,0.4);
     }
-    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-primary:hover{ 
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(59,166,247,0.5);
+    }
     .btn-ghost{
-      background: transparent; color: var(--text);
-      border: var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(59,166,247,0.3);
+      backdrop-filter: blur(10px);
     }
-    .btn-ghost:hover{ box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+    .btn-ghost:hover{ 
+      background: rgba(59,166,247,0.1);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59,166,247,0.2);
+    }
 
     /* =========================
        Footer
@@ -166,6 +299,13 @@
     /* =========================
        Responsive
        ========================= */
+    @media (max-width: 768px) {
+      .menu {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+    
     @media (min-width: 820px){
       .hero{ grid-template-columns: 1.2fr .8fr; align-items: start; }
       .hero-image { width: 100%; }
@@ -177,16 +317,22 @@
   <!-- Header -->
   <header class="site-header" role="banner">
     <nav class="nav" aria-label="Principal">
-      <div class="brand">
-        <span class="logo" aria-hidden="true"></span>
+      <a href="index.html" class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.5 12C18.5 11.17 18.33 10.39 18.03 9.69C17.5 8.5 16.5 7.5 15.31 6.97C14.61 6.67 13.83 6.5 13 6.5C11.17 6.5 9.5 7.5 8.5 9C7.83 8.83 7.17 8.83 6.5 9C5.17 9.33 4.17 10.33 3.83 11.67C3.67 12.33 3.67 13 3.83 13.67C4.17 15 5.17 16 6.5 16.33C7.17 16.5 7.83 16.5 8.5 16.33C9.5 17.83 11.17 18.83 13 18.83C13.83 18.83 14.61 18.67 15.31 18.36C16.5 17.83 17.5 16.83 18.03 15.64C18.33 14.94 18.5 14.17 18.5 13.33V12Z" fill="#071019" opacity="0.9"/>
+            <circle cx="8" cy="10" r="1.5" fill="#071019" opacity="0.7"/>
+            <circle cx="16" cy="11" r="1" fill="#071019" opacity="0.7"/>
+            <circle cx="12" cy="8" r="1" fill="#071019" opacity="0.7"/>
+            <path d="M10 14L12 16L16 12" stroke="#071019" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+          </svg>
+        </div>
         <h1>Study Cloud</h1>
-      </div>
+      </a>
       <div class="menu" role="navigation" aria-label="Enlaces">
-        <a href="index.html">Inicio</a>
         <a href="https://www.linkedin.com/in/andres-isaac-alvarez-herrera-a2710a38b/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/AndresAlvarez564" target="_blank" rel="noopener">GitHub</a>
         <a href="Cloud-practitioner/cloudpractitioner.html">Cloud Practitioner</a>
-        <a href="#">Developer</a>
       </div>
     </nav>
   </header>
@@ -197,14 +343,14 @@
       <span class="badge">Sobre mí</span>
       <h2 class="title" id="sobre-mi-titulo">Andres Isaac Alvarez Herrera</h2>
       <p class="lead">
-        Soy estudiante enfocado en el área de <strong>computación en la nube (Cloud Computing)</strong>.
-        Estoy aprendiendo los principales servicios de AWS, especialmente computación, almacenamiento,
-        integración y análisis de datos. Este sitio es mi espacio de práctica, donde explico los
-        servicios con mis propias palabras.
+        Soy estudiante de ingeniería en sistemas enfocado en <strong>computación en la nube</strong>.
+        Esta es mi página de estudio donde explico los servicios de AWS que aparecen en el examen
+        <strong>Cloud Practitioner</strong>, organizados por categorías según la 
+        <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/es_ES/certification/approved/pdfs/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">guía oficial del examen</a>
+        y con mis propias palabras para facilitar el aprendizaje.
       </p>
     </div>
 
-    <!-- tu src anterior estaba mal formado; uso la URL directa pública -->
     <img
       src="img/https___dev-to-uploads.s3.amazonaws.com_uploads_articles_9rqf4cwmh2j68ohl5ui8.jpg"
       alt="Ilustración de desarrollo en la nube con laptops y servidores"
@@ -216,36 +362,11 @@
   <!-- Main -->
   <main>
     <div class="grid">
-
-      <article class="card" aria-labelledby="aws-palabras">
-        <h2 id="aws-palabras">AWS en mis palabras ✍️</h2>
-        <p>
-          Esta página es una colección personal de resúmenes, apuntes y reflexiones sobre los distintos servicios
-          y conceptos del ecosistema de <strong>Amazon Web Services (AWS)</strong> y del mundo del
-          <strong>Cloud Computing</strong>.
-        </p>
-        <p>
-          Nació como un espacio de estudio para prepararme para la certificación <strong>AWS Cloud Practitioner</strong>,
-          pero con el tiempo se ha convertido en un proyecto más amplio donde registro mi progreso, prácticas,
-          experimentos y aprendizajes sobre <em>infraestructura en la nube, automatización, seguridad, almacenamiento,
-          redes, DevOps y arquitectura de soluciones</em>.
-        </p>
-        <p>
-          con el propósito de comprender a fondo cómo funcionan
-          los servicios y poder explicarlos de manera clara y accesible.
-        </p>
-        <p>
-          Mi objetivo con esta página es <strong>aprender haciendo</strong>, documentar mis avances y construir una base
-          sólida que me permita seguir creciendo hacia certificaciones y proyectos más avanzados dentro del mundo
-          de la computación en la nube.
-        </p>
-      </article>
-
-      <article class="card" aria-labelledby="que-es-aws">
-        <h2 id="que-es-aws">¿Qué es AWS?</h2>
+      <article class="card" aria-labelledby="cloud-practitioner">
+        <h2 id="cloud-practitioner">Cloud Practitioner</h2>
         <p>
           <strong>Amazon Web Services (AWS)</strong> es una plataforma global de nube con más de 200 servicios
-          disponibles por Internet. Permite “alquilar” poder de cómputo, almacenamiento, bases de datos, redes
+          disponibles por Internet. Permite "alquilar" poder de cómputo, almacenamiento, bases de datos, redes
           y mucho más, pagando solo por lo que usas.
         </p>
         <h3>Escalabilidad</h3>
@@ -266,37 +387,25 @@
         <p>
           AWS aplica el <em>modelo de responsabilidad compartida</em>: Amazon protege la infraestructura física
           (centros de datos, hardware, redes y seguridad perimetral) y el usuario configura accesos, permisos,
-          cifrado y políticas seguras.
+          cifrado y políticas de seguridad.
         </p>
         <h3>Velocidad y flexibilidad</h3>
         <p>
           Puedes crear, eliminar, pausar o iniciar recursos en minutos, sin comprar hardware ni realizar instalaciones
           complejas, acelerando tu aprendizaje y desarrollo.
         </p>
-      </article>
-
-      <article class="card" aria-labelledby="cloud-practitioner">
-        <h2 id="cloud-practitioner">Cloud Practitioner</h2>
-        <p>
-          <strong>AWS Certified Cloud Practitioner</strong> valida conocimientos fundamentales de la nube de AWS:
-          conceptos básicos, beneficios del modelo cloud, seguridad, facturación y soporte.
-        </p>
-        <p>
-          Es ideal para empezar tu ruta de certificaciones sin requerir experiencia técnica profunda.
-        </p>
         <div class="actions">
-          <a href="Cloud-practitioner/cloudpractitioner.html" class="btn btn-primary">Aprender más</a>
-            <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener" class="btn btn-ghost">Sitio oficial</a>
+          <a href="Cloud-practitioner/cloudpractitioner.html" class="btn btn-primary">Explorar servicios</a>
+          <a href="https://aws.amazon.com/es/" target="_blank" rel="noopener" class="btn btn-ghost">Sitio oficial AWS</a>
         </div>
       </article>
-
     </div>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <span>Espero te sea de ayuda</span>
-    <span>v1.0</span>
+    <p>&copy; 2024 Study Cloud - Andres Alvarez</p>
+    <p>Aprendiendo AWS paso a paso</p>
   </footer>
 
 </body>
