@@ -183,6 +183,76 @@
     .csvlike td:last-child, .csvlike th:last-child{ border-right: none; }
     .csvlike tbody tr:hover{ background: rgba(59,166,247,.06); }
     .csvlike code{ background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 6px; color: var(--accent3); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: nowrap; }
+      .select{
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+}
+
+/* Etiqueta */
+.label-select{
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Select base estilizado */
+#servicios{
+  width: 100%;
+  padding: 12px 44px 12px 14px; /* espacio para flecha a la derecha */
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+  background:
+    /* flecha SVG */
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="%23e9eef6"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 12px center,
+    var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Placeholder deshabilitado */
+#servicios option[disabled]{ color: #7f8ea3; }
+
+/* Hover */
+#servicios:hover{
+  border-color: rgba(103,232,249,.35); /* --accent2 tenue */
+  transform: translateY(-1px);
+}
+
+/* Focus accesible */
+#servicios:focus-visible{
+  outline: 3px solid rgba(103,232,249,.55); /* --accent2 */
+  outline-offset: 2px;
+}
+
+/* Estado activo/click */
+#servicios:active{ transform: translateY(0); }
+
+/* Modo inválido opcional (añade .is-invalid al select) */
+#servicios.is-invalid{
+  border-color: rgba(250, 82, 82, .6);
+  box-shadow: 0 0 0 4px rgba(250, 82, 82, .15);
+}
+
+/* Modo válido opcional (añade .is-valid al select) */
+#servicios.is-valid{
+  border-color: rgba(72, 187, 120, .6);
+  box-shadow: 0 0 0 4px rgba(72, 187, 120, .15);
+}
+
+/* Dark/contrast detalles */
+@media (prefers-contrast: more){
+  #servicios{ border-color: rgba(255,255,255,.2); }
+  #servicios:focus-visible{ outline-width: 4px; }
+}
   </style>
 </head>
 <body>
@@ -434,7 +504,40 @@
         </p>
       </article>
 
-    </div>
+    
+
+        <article class="card">
+            <h2>Explora más sobre AWS</h2>
+            <p>
+                Descubre más servicios y recursos de AWS a través del siguiente menú desplegable:
+            </p>
+            <div class="select">
+            <label for="servicios">Servicios</label>
+              <select id="servicios" onchange="if (this.value) window.location.href = this.value">
+                <option value="" disabled selected>Elige una opción….</option>
+                <option value="computacion.html">Computación</option>
+                <option value="contenedores.html">Contenedores</option>
+                <option value="integracion.html">Integración de aplicaciones</option>
+                <option value="ap-empresariales.html">Aplicaciones Empresariales</option>
+                <option value="analisis.html">Servicios de Análisis</option>
+                <option value="ad-financiera.html">Administración financiera</option>
+                <option value="soporte.html">Soporte</option>
+                <option value="base-datos.html">Base de datos</option>
+                <option value="herramienta-des.html">Herramientas de desarrolladores</option>
+                <option value="eu-computing.html">End user computing</option>
+                <option value="frontend.html">Frontend web y móvil</option>
+                <option value="IoT.html">Internet de las cosas</option>
+                <option value="ml.html">Machine learning</option>
+                <option value="adgo.html">Administración y gobernanza</option>
+                <option value="migracion.html">Migración y transferencia</option>
+                <option value="red-entr.html">Red y entrega de contenido</option>
+                <option value="seguridad.html">Seguridad-identidad-conformidad</option>
+                <option value="sin-servidor.html">Sin servidor</option>
+                <option value="almacenamiento.html">Almacenamiento</option>
+              </select>
+            </div>
+        </article>
+        </div>
   </main>
 
   <footer class="site-footer">
