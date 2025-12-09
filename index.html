@@ -7,6 +7,8 @@
   <meta name="description" content="Guía de estudio para AWS Cloud Practitioner con explicaciones detalladas de servicios organizados por categorías del examen oficial">
   
   <style>
+    /* Cache buster: 2025-01-27-16:45 */
+    * { animation: none !important; transition: none !important; }
     /* =========================
        Variables CSS
        ========================= */
@@ -158,7 +160,7 @@
       position: relative;
       overflow: hidden;
       text-align: center;
-      animation: fadeInUp 0.8s ease-out;
+
     }
     .hero-card::before {
       content: '';
@@ -179,16 +181,7 @@
     .hero-card:hover::before {
       opacity: 1;
     }
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+
     .title {
       display: flex;
       align-items: center;
@@ -237,18 +230,9 @@
       max-height: 310px;
       justify-self: center;
       transition: all 0.3s ease;
-      animation: fadeInRight 0.8s ease-out 0.2s both;
+
     }
-    @keyframes fadeInRight {
-      from {
-        opacity: 0;
-        transform: translateX(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
+
     .hero-image:hover {
       transform: scale(1.02) rotate(1deg);
       box-shadow: 0 20px 60px rgba(59,166,247,0.3);
@@ -276,7 +260,6 @@
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
-      animation: fadeInUp 0.8s ease-out 0.4s both;
     }
     .card::before {
       content: '';
@@ -379,6 +362,8 @@
       overflow: hidden;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     .btn::before {
       content: '';
@@ -413,6 +398,21 @@
       border-color: var(--accent);
       transform: translateY(-3px) scale(1.05);
       box-shadow: 0 12px 30px rgba(59,166,247,0.3);
+    }
+
+    /* =========================
+       Enlaces externos
+       ========================= */
+    .links-section {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .links-container {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     /* =========================
@@ -488,10 +488,11 @@
         margin-top: 24px;
       }
       .btn {
-        padding: 10px 16px;
-        font-size: 11px;
+        padding: 14px 20px;
+        font-size: 12px;
         width: 100%;
         max-width: 200px;
+        min-height: 44px;
       }
       .site-footer {
         flex-direction: column;
@@ -547,6 +548,20 @@
       background: rgba(59,166,247,0.3);
       color: var(--text);
     }
+
+    .menu-link {
+      color: #071019;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: inline-block;
+      margin: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
@@ -580,7 +595,7 @@
       <span class="badge">Sobre mí</span>
       <h2 class="title" id="sobre-mi-titulo">Andres Isaac Alvarez Herrera</h2>
       <p class="lead">
-        Soy estudiante enfocado en <strong>computación en la nube</strong>.
+        Soy Andrés, estudiante de 19 años enfocado en <strong>computación en la nube</strong>.
         Esta es mi página de estudio donde explico los servicios de AWS que aparecen en el examen
         <strong>Cloud Practitioner</strong>, organizados por categorías nombradas en la 
         <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/es_ES/certification/approved/pdfs/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">guía oficial del examen</a>
@@ -630,12 +645,16 @@
           Puedes crear, eliminar, pausar o iniciar recursos en minutos, sin comprar hardware ni realizar instalaciones
           complejas, acelerando tu aprendizaje y desarrollo.
         </p>
-        <div class="actions">
-          <a href="Cloud-practitioner/cloudpractitioner.html" class="btn btn-primary">Explorar servicios</a>
-          <a href="https://aws.amazon.com/es/" target="_blank" rel="noopener" class="btn btn-ghost">Sitio oficial AWS</a>
-        </div>
       </article>
     </div>
+    
+    <!-- Enlaces externos -->
+    <section class="links-section">
+      <div class="links-container">
+        <a href="Cloud-practitioner/cloudpractitioner.html" class="btn btn-primary">Explorar servicios</a>
+        <a href="https://aws.amazon.com/es/" target="_blank" rel="noopener" class="btn btn-ghost">Sitio oficial AWS</a>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -643,6 +662,8 @@
     <p>&copy; 2024 Study Cloud - Andres Alvarez</p>
     <p>Aprendiendo AWS paso a paso</p>
   </footer>
+
+
 
 </body>
 </html>
